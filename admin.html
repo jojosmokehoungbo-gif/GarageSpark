@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>SPARK AUTO — Administration</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--y:#F5C400;--k:#0A0A08;--k2:#111110;--k3:#1A1A17;--w:#F0EDE4;--d:rgba(240,237,228,.6);--g:rgba(240,237,228,.1)}
+*{box-sizing:border-box}body{margin:0;background:var(--k);color:var(--w);font:15px/1.5 Barlow,sans-serif}
+h1,h2{font-family:'Barlow Condensed',sans-serif;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.4rem;background:var(--k2);border-bottom:1px solid var(--g);flex-wrap:wrap;gap:.6rem}
+nav{display:flex;gap:.3rem;flex-wrap:wrap;padding:.8rem 1.4rem;background:var(--k2)}
+nav button,.b{background:var(--k3);color:var(--w);border:1px solid var(--g);padding:8px 14px;cursor:pointer;font:600 14px Barlow,sans-serif}
+nav button.on,.b.p{background:var(--y);color:var(--k);border-color:var(--y)}
+main{padding:1.4rem;max-width:1200px;margin:auto}
+input,select,textarea{background:var(--k3);color:var(--w);border:1px solid var(--g);padding:8px 10px;font:inherit;max-width:100%}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--g);vertical-align:top;font-size:14px}
+th{color:var(--y);font-weight:600}.sc{overflow-x:auto}.mut{color:var(--d);font-size:13px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-bottom:1.6rem}
+.kpi div{background:var(--k2);border:1px solid var(--g);padding:1rem}.kpi b{display:block;font:700 28px 'Barlow Condensed';color:var(--y)}
+#login{max-width:340px;margin:18vh auto;display:flex;flex-direction:column;gap:.7rem;padding:1rem}
+a{color:var(--y)}h2{margin:1.4rem 0 .6rem;font-size:22px}
+</style></head><body>
+<div id="login"><h1>SPARK AUTO — Administration</h1><input id="em" placeholder="E-mail" type="email"><input id="pw" placeholder="Mot de passe / code PIN" type="password">
+<button class="b p" id="go">Se connecter</button><span class="mut" id="mode"></span></div>
+<div id="app" hidden>
+<header><h1>SPARK AUTO — Administration</h1><button class="b" onclick="location.reload()">Déconnexion</button></header>
+<nav id="tabs"></nav><main id="view"></main></div>
+<script src="spark-core.js"></script>
+<script>
+const C=SPARK_CONFIG,$=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>(+n||0).toLocaleString('fr-FR')+' FCFA',day=d=>new Date(d).toLocaleDateString('fr-FR');
+const wa=(p,t)=>{p=String(p||'').replace(/\D/g,'');if(p.length==8)p='228'+p;return`https://wa.me/${p}?text=${encodeURIComponent(t)}`};
+let T,reqs=[],revs=[],tab='demandes',q='';
+const TABS={demandes:'Demandes',stats:'Statistiques',clients:'Clients & véhicules',rappels:'Rappels d\'entretien',avis:'Avis',export:'Sauvegarde'};
+$('mode').textContent=SparkDB.remote?'':'Mode démo : données stockées dans ce navigateur (PIN par défaut 1234).';
+$('go').onclick=async()=>{try{T=await SparkDB.login($('em').value,$('pw').value)}catch(e){T=null}
+ if(!T){alert('Identifiants incorrects');return}$('login').hidden=true;$('app').hidden=false;load()};
+async function load(){[reqs,revs]=await Promise.all([SparkDB.list('requests',T),SparkDB.list('reviews',T)]);
+ $('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';load()">${v}</button>`).join('');
+ $('view').innerHTML=VIEW[tab]()}
+const ST=SPARK_STATUS;
+async function setReq(id,p){await SparkDB.patch('requests',id,p,T);const r=reqs.find(x=>x.id==id);Object.assign(r,p)}
+function doc(id,kind){const r=reqs.find(x=>x.id==id),n=kind+'-'+r.code;
+ const w=open('','_blank');w.document.write(`<title>${n}</title><body style="font:15px Arial;max-width:720px;margin:30px auto"><h1 style="margin:0">SPARK AUTO</h1>
+ <p>Ablogamé & Dévikinmé, Lomé — +228 93 70 99 92</p><h2>${kind.toUpperCase()} ${esc(r.code)}</h2><p>Date : ${day(Date.now())}<br>Client : ${esc(r.name)} — ${esc(r.phone)}<br>Véhicule : ${esc(r.brand)} ${esc(r.model)} ${esc(r.year||'')}</p>
+ <table border="1" cellpadding="8" style="border-collapse:collapse;width:100%"><tr><th align="left">Prestation</th><th align="right">Montant</th></tr><tr><td>${esc(r.type)}<br><small>${esc(r.descr)}</small></td><td align="right">${fmt(r.amount)}</td></tr>
+ <tr><td align="right"><b>Total</b></td><td align="right"><b>${fmt(r.amount)}</b></td></tr></table><p><small>${kind=='devis'?'Devis valable 15 jours.':'Merci de votre confiance.'}</small></p><script>print()<\/script>`);w.document.close()}
+function row(r){const s=ST.find(x=>x[0]==r.status)||ST[0];
+ return`<tr><td><b>${esc(r.code)}</b><br><span class="mut">${day(r.created_at)}</span></td><td>${esc(r.name)}<br><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></td>
+ <td>${esc(r.type)}<br><span class="mut">${esc(r.brand)} ${esc(r.model)} ${esc(r.year||'')} — ${esc(r.workshop)}</span><br><span class="mut">${esc(r.descr)}</span></td>
+ <td><select onchange="setReq('${r.id}',{status:this.value})">${ST.map(x=>`<option value="${x[0]}" ${x[0]==r.status?'selected':''}>${x[1]}</option>`).join('')}</select></td>
+ <td><input type="number" style="width:110px" value="${r.amount||0}" onchange="setReq('${r.id}',{amount:+this.value})"></td>
+ <td><button class="b" onclick="doc('${r.id}','devis')">Devis</button> <button class="b" onclick="doc('${r.id}','facture')">Facture</button>
+ <a class="b" style="display:inline-block;text-decoration:none" target="_blank" href="${wa(r.phone,`Bonjour ${r.name}, SPARK AUTO : votre véhicule ${r.brand||''} ${r.model||''} (${r.code}) — statut : ${s[1]}. Suivi : ${location.origin}${location.pathname.replace('admin.html','')}#suivi`)}">WhatsApp</a>
+ <button class="b" onclick="if(confirm('Supprimer cette demande ?'))SparkDB.del('requests','${r.id}',T).then(load)">✕</button></td></tr>`}
+const grp=(a,f,v)=>a.reduce((m,x)=>(m[f(x)]=(m[f(x)]||0)+v(x),m),{});
+const tbl=(m,h)=>`<div class="sc"><table><tr><th>${h}</th><th>Demandes</th><th>Chiffre d'affaires</th></tr>${Object.entries(m).sort((a,b)=>b[1][1]-a[1][1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v[0]}</td><td>${fmt(v[1])}</td></tr>`).join('')}</table></div>`;
+const agg=f=>{const m={};reqs.forEach(r=>{const k=f(r)||'—';m[k]=m[k]||[0,0];m[k][0]++;if(r.status=='terminé')m[k][1]+=+r.amount||0});return m};
+const VIEW={
+ demandes(){return`<div class="sc"><table><tr><th>Code</th><th>Client</th><th>Demande</th><th>Statut</th><th>Montant (FCFA)</th><th>Actions</th></tr>${reqs.map(row).join('')||'<tr><td colspan=6 class="mut">Aucune demande pour le moment.</td></tr>'}</table></div>`},
+ stats(){const done=reqs.filter(r=>r.status=='terminé'),ca=done.reduce((a,r)=>a+(+r.amount||0),0);
+  return`<div class="kpi"><div><b>${reqs.length}</b>demandes</div><div><b>${reqs.filter(r=>r.status!='terminé').length}</b>en cours</div><div><b>${done.length}</b>terminées</div><div><b>${fmt(ca)}</b>chiffre d'affaires</div></div>
+  <h2>Par service</h2>${tbl(agg(r=>r.type),'Service')}<h2>Par atelier</h2>${tbl(agg(r=>r.workshop),'Atelier')}<h2>Par mois</h2>${tbl(agg(r=>(r.created_at||'').slice(0,7)),'Mois')}`},
+ clients(){const m={};reqs.forEach(r=>(m[r.phone]=m[r.phone]||[]).push(r));
+  const list=Object.entries(m).filter(([p,a])=>!q||(p+a[0].name+a.map(r=>r.brand+r.model).join('')).toLowerCase().includes(q.toLowerCase()));
+  return`<input placeholder="Rechercher nom, téléphone, marque…" value="${esc(q)}" onchange="q=this.value;load()" style="width:320px;margin-bottom:1rem">`+
+  list.map(([p,a])=>{const tot=a.filter(r=>r.status=='terminé').reduce((s,r)=>s+(+r.amount||0),0);
+   return`<h2>${esc(a[0].name)} <span class="mut">${esc(p)} — ${Math.floor(tot/C.loyalty)} point(s) fidélité (1 point / ${fmt(C.loyalty)})</span></h2><div class="sc"><table>${a.map(r=>`<tr><td>${day(r.created_at)}</td><td>${esc(r.brand)} ${esc(r.model)} ${esc(r.year||'')}</td><td>${esc(r.type)}</td><td>${esc(r.status)}</td><td>${fmt(r.amount)}</td></tr>`).join('')}</table></div>`}).join('')||'<p class="mut">Aucun client.</p>'},
+ rappels(){const last={};reqs.filter(r=>r.status=='terminé').forEach(r=>{if(!last[r.phone]||r.created_at>last[r.phone].created_at)last[r.phone]=r});
+  const due=Object.values(last).filter(r=>Date.now()-new Date(r.created_at)>C.reminderDays*864e5);
+  return`<p class="mut">Clients dont la dernière intervention date de plus de ${C.reminderDays} jours.</p><div class="sc"><table>${due.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.brand)} ${esc(r.model)}</td><td>${day(r.created_at)}</td><td><a target="_blank" href="${wa(r.phone,`Bonjour ${r.name}, c'est SPARK AUTO. Votre ${r.brand||'véhicule'} ${r.model||''} est peut-être à réviser (dernier passage le ${day(r.created_at)}). Souhaitez-vous un rendez-vous ?`)}">Envoyer le rappel</a></td></tr>`).join('')||'<tr><td class="mut">Aucun rappel à faire.</td></tr>'}</table></div>`},
+ avis(){return`<div class="sc"><table>${revs.map(v=>`<tr><td>${'★'.repeat(v.stars)}</td><td><b>${esc(v.name)}</b><br>${esc(v.comment)}<br><span class="mut">${day(v.created_at)}</span></td><td>${v.approved?'Publié':'En attente'}</td>
+  <td><button class="b p" onclick="SparkDB.patch('reviews','${v.id}',{approved:${!v.approved}},T).then(load)">${v.approved?'Retirer':'Publier'}</button> <button class="b" onclick="SparkDB.del('reviews','${v.id}',T).then(load)">✕</button></td></tr>`).join('')||'<tr><td class="mut">Aucun avis reçu.</td></tr>'}</table></div>`},
+ export(){return`<p>Téléchargez vos données régulièrement.</p><button class="b p" onclick="dl('csv')">Exporter les demandes (Excel / CSV)</button> <button class="b" onclick="dl('json')">Sauvegarde complète (JSON)</button>`}};
+function dl(t){const cols=['code','created_at','name','phone','type','brand','model','year','workshop','status','amount','descr'];
+ const body=t=='csv'?'\ufeff'+[cols.join(';')].concat(reqs.map(r=>cols.map(c=>`"${String(r[c]??'').replace(/"/g,'""')}"`).join(';'))).join('\n'):JSON.stringify({requests:reqs,reviews:revs},null,1);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body]));a.download='spark-auto-'+new Date().toISOString().slice(0,10)+'.'+t;a.click()}
+</script></body></html>
