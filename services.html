@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nos services — SPARK AUTO | Mécanique, carrosserie, clim, programmation à Lomé</title>
+<link rel="icon" type="image/jpeg" href="assets/img-96da6a4f.jpg">
+  <link rel="shortcut icon" type="image/jpeg" href="assets/img-96da6a4f.jpg">
+  <link rel="apple-touch-icon" href="assets/img-96da6a4f.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;500;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --yellow: #F5C400; --yellow-dim: #C49A00; --yellow-glow: rgba(245,196,0,0.15);
+    --black: #0A0A08; --black-2: #111110; --black-3: #1A1A17;
+    --white: #F0EDE4; --white-dim: rgba(240,237,228,0.6); --white-ghost: rgba(240,237,228,0.08);
+    --mono: 'Share Tech Mono', monospace; --cond: 'Barlow Condensed', sans-serif; --body: 'Barlow', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: var(--body); overflow-x: hidden; cursor: crosshair; }
+  body::before { content:''; position:fixed; inset:0; background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px); pointer-events:none; z-index:9998; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(10,10,8,0.97); border-bottom:1px solid rgba(245,196,0,0.3); display:flex; align-items:center; justify-content:space-between; padding:0 2rem; height:56px; backdrop-filter:blur(12px); }
+  .nav-logo .label { font-family:var(--mono); font-size:9px; color:var(--yellow); letter-spacing:0.2em; text-transform:uppercase; }
+  .nav-logo .wordmark { font-family:var(--cond); font-size:22px; font-weight:900; letter-spacing:0.05em; color:var(--white); }
+  .nav-logo .wordmark span { color:var(--yellow); }
+  .nav-status { display:flex; align-items:center; gap:1.5rem; }
+  .status-dot { display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:10px; color:var(--white-dim); letter-spacing:0.1em; }
+  .status-dot::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--yellow); animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+  .nav-links { display:flex; gap:1.2rem; list-style:none; }
+  .nav-links a { font-family:var(--mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--white-dim); text-decoration:none; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--yellow); }
+  .nav-cta { background:var(--yellow); color:var(--black); font-family:var(--mono); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; padding:8px 16px; border:none; cursor:pointer; font-weight:700; transition:background 0.2s; clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%); text-decoration:none; }
+  .nav-cta:hover { background:#FFD600; }
+
+  /* TICKER */
+  .ticker { background:var(--yellow); overflow:hidden; height:32px; display:flex; align-items:center; }
+  .ticker-inner { display:flex; gap:4rem; animation:ticker 25s linear infinite; white-space:nowrap; }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .ticker-item { font-family:var(--mono); font-size:10px; color:var(--black); font-weight:700; letter-spacing:0.2em; text-transform:uppercase; flex-shrink:0; }
+  .ticker-sep { color:rgba(0,0,0,0.4); margin:0 0.5rem; }
+
+  /* HERO */
+  #boot { min-height:100vh; padding-top:56px; display:grid; grid-template-columns:1fr 1fr; position:relative; overflow:hidden; }
+  .boot-left { padding:5rem 3rem; display:flex; flex-direction:column; justify-content:center; border-right:1px solid rgba(245,196,0,0.15); position:relative; }
+  .system-tag { font-family:var(--mono); font-size:10px; color:var(--yellow); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:2rem; display:flex; align-items:center; gap:12px; }
+  .system-tag::before { content:'▶'; font-size:8px; }
+  .hero-title { font-family:var(--cond); font-size:clamp(52px,8vw,96px); font-weight:900; line-height:0.9; margin-bottom:1.5rem; }
+  .hero-title .line-2 { color:var(--yellow); display:block; -webkit-text-stroke:1px var(--yellow); }
+  .hero-title .line-ghost { color:transparent; -webkit-text-stroke:1px rgba(245,196,0,0.3); display:block; }
+  .hero-desc { font-size:15px; color:var(--white-dim); line-height:1.7; max-width:400px; margin-bottom:2.5rem; font-weight:300; }
+  .cta-cluster { display:flex; flex-direction:column; gap:12px; }
+  .cta-primary { display:inline-flex; align-items:center; gap:12px; background:var(--yellow); color:var(--black); padding:16px 28px; font-family:var(--cond); font-size:16px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; border:none; text-decoration:none; clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%); transition:all 0.2s; width:fit-content; }
+  .cta-primary:hover { background:#FFD600; transform:translateX(4px); }
+  .cta-secondary { display:inline-flex; align-items:center; gap:12px; color:var(--white-dim); font-family:var(--mono); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; cursor:pointer; background:none; border:1px solid rgba(245,196,0,0.2); padding:12px 20px; text-decoration:none; width:fit-content; transition:all 0.2s; }
+  .cta-secondary:hover { border-color:var(--yellow); color:var(--yellow); }
+  .boot-right { position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--black-2); }
+  .diagnostic-panel { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4rem 2rem; }
+  .diag-label { font-family:var(--mono); font-size:9px; letter-spacing:0.2em; color:var(--yellow); text-transform:uppercase; margin-bottom:1.5rem; text-align:center; }
+  .gauge-ring { width:220px; height:220px; position:relative; margin:0 auto 2rem; }
+  .gauge-ring svg { width:100%; height:100%; }
+  .gauge-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .gauge-value { font-family:var(--cond); font-size:44px; font-weight:900; color:var(--yellow); line-height:1; }
+  .gauge-unit { font-family:var(--mono); font-size:9px; color:var(--white-dim); letter-spacing:0.15em; text-transform:uppercase; }
+  .diag-metrics { display:grid; grid-template-columns:1fr 1fr; gap:1px; width:100%; background:rgba(245,196,0,0.1); border:1px solid rgba(245,196,0,0.1); }
+  .diag-metric { background:var(--black-2); padding:1rem; position:relative; }
+  .diag-metric::before { content:attr(data-id); position:absolute; top:8px; right:8px; font-family:var(--mono); font-size:8px; color:rgba(245,196,0,0.3); }
+  .metric-name { font-family:var(--mono); font-size:9px; color:var(--white-dim); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px; }
+  .metric-val { font-family:var(--cond); font-size:22px; font-weight:700; color:var(--white); }
+  .metric-val.active { color:var(--yellow); }
+  .metric-bar { height:2px; background:rgba(245,196,0,0.1); margin-top:8px; position:relative; overflow:hidden; }
+  .metric-bar-fill { position:absolute; left:0; top:0; bottom:0; background:var(--yellow); animation:scan-bar 3s ease-in-out infinite; }
+  @keyframes scan-bar { 0%{width:20%;opacity:0.6} 50%{width:85%;opacity:1} 100%{width:20%;opacity:0.6} }
+  .scroll-indicator { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .scroll-line { width:1px; height:40px; background:linear-gradient(to bottom,var(--yellow),transparent); animation:scroll-pulse 2s infinite; }
+  @keyframes scroll-pulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+  .scroll-label { font-family:var(--mono); font-size:8px; color:var(--white-dim); letter-spacing:0.2em; text-transform:uppercase; }
+
+  /* DIVIDERS */
+  .sys-divider { display:flex; align-items:center; gap:1rem; padding:1.5rem 3rem; border-top:1px solid rgba(245,196,0,0.1); border-bottom:1px solid rgba(245,196,0,0.1); background:var(--black-3); }
+  .sys-divider-code { font-family:var(--mono); font-size:9px; color:var(--yellow); letter-spacing:0.2em; }
+  .sys-divider-line { flex:1; height:1px; background:linear-gradient(to right,rgba(245,196,0,0.3),transparent); }
+  .sys-divider-title { font-family:var(--cond); font-size:13px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--white-dim); }
+
+  /* SECTION HEADERS */
+  .section-header { display:grid; grid-template-columns:auto 1fr; align-items:start; gap:2rem; margin-bottom:3rem; }
+  .section-index { font-family:var(--mono); font-size:60px; font-weight:400; color:rgba(245,196,0,0.15); line-height:1; }
+  .section-code { font-family:var(--mono); font-size:9px; letter-spacing:0.25em; color:var(--yellow); text-transform:uppercase; margin-bottom:8px; }
+  .section-title { font-family:var(--cond); font-size:clamp(28px,4vw,44px); font-weight:900; letter-spacing:0.02em; line-height:1; text-transform:uppercase; }
+
+  /* EXPERTISE SECTIONS */
+  .expertise-section { padding:5rem 3rem; }
+  .expertise-section:nth-child(odd) { background:var(--black); }
+  .expertise-section:nth-child(even) { background:var(--black-3); }
+  .expertise-layout { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; margin-top:3rem; }
+  .expertise-layout.reverse { direction:rtl; }
+  .expertise-layout.reverse > * { direction:ltr; }
+  .expertise-content {}
+  .expertise-lead { font-size:15px; color:var(--white-dim); line-height:1.7; font-weight:300; margin-bottom:2rem; }
+  .expertise-points { display:flex; flex-direction:column; gap:1px; background:rgba(245,196,0,0.06); }
+  .expertise-point { background:var(--black-2); padding:1rem 1.5rem; display:flex; align-items:flex-start; gap:1rem; }
+  .expertise-section:nth-child(even) .expertise-point { background:var(--black); }
+  .ep-bullet { color:var(--yellow); font-size:10px; margin-top:4px; flex-shrink:0; }
+  .ep-text { font-size:13px; color:var(--white-dim); line-height:1.5; }
+  .ep-text strong { color:var(--white); font-family:var(--cond); font-size:14px; letter-spacing:0.03em; text-transform:uppercase; display:block; margin-bottom:2px; }
+  .expertise-panel { background:var(--black-2); border:1px solid rgba(245,196,0,0.12); padding:2rem; }
+  .expertise-section:nth-child(even) .expertise-panel { background:var(--black-2); }
+  .panel-id { font-family:var(--mono); font-size:9px; color:var(--yellow); letter-spacing:0.2em; margin-bottom:1.5rem; }
+  .panel-stats { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(245,196,0,0.08); margin-bottom:1.5rem; }
+  .panel-stat { background:var(--black-3); padding:1.25rem 1rem; text-align:center; }
+  .ps-val { font-family:var(--cond); font-size:28px; font-weight:900; color:var(--yellow); display:block; }
+  .ps-label { font-family:var(--mono); font-size:8px; color:var(--white-dim); letter-spacing:0.12em; text-transform:uppercase; display:block; margin-top:4px; }
+  .panel-feature-list { list-style:none; margin-bottom:1.5rem; }
+  .panel-feature-list li { font-size:12px; color:var(--white-dim); padding:7px 0; border-bottom:1px solid rgba(240,237,228,0.04); display:flex; align-items:flex-start; gap:8px; }
+  .panel-feature-list li::before { content:'▸'; color:var(--yellow); font-size:10px; flex-shrink:0; margin-top:2px; }
+  .expertise-cta { display:inline-flex; align-items:center; gap:10px; background:var(--yellow); color:var(--black); padding:14px 24px; font-family:var(--cond); font-size:15px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); transition:all 0.2s; border:none; cursor:pointer; }
+  .expertise-cta:hover { background:#FFD600; transform:translateX(3px); }
+
+  /* FLOW */
+  #flow { padding:5rem 3rem; background:var(--black-3); position:relative; overflow:hidden; }
+  #flow::before { content:'DIAGNOSTIC SEQUENCE'; position:absolute; top:50%; right:-5%; transform:translateY(-50%) rotate(90deg); font-family:var(--cond); font-size:80px; font-weight:900; color:rgba(245,196,0,0.03); pointer-events:none; white-space:nowrap; }
+  .flow-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:3rem; border:1px solid rgba(245,196,0,0.1); }
+  .flow-step { padding:2rem 1.5rem; border-right:1px solid rgba(245,196,0,0.1); position:relative; }
+  .flow-step:last-child { border-right:none; }
+  .flow-step::after { content:'►'; position:absolute; right:-10px; top:50%; transform:translateY(-50%); font-size:12px; color:var(--yellow); z-index:2; }
+  .flow-step:last-child::after { display:none; }
+  .step-num { font-family:var(--mono); font-size:48px; color:rgba(245,196,0,0.1); line-height:1; margin-bottom:1rem; }
+  .step-title { font-family:var(--cond); font-size:16px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.5rem; }
+  .step-desc { font-size:12px; color:var(--white-dim); line-height:1.6; }
+  .step-active { background:var(--yellow-glow); border-bottom:2px solid var(--yellow); }
+  .step-active .step-num { color:var(--yellow); }
+  .step-active .step-title { color:var(--yellow); }
+
+  /* ACADEMY */
+  #academy { padding:5rem 3rem; background:var(--black); }
+  .academy-layout { display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:start; margin-top:3rem; }
+  .academy-right { border:1px solid rgba(245,196,0,0.15); background:var(--black-2); }
+  .course-list { list-style:none; }
+  .course-item { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem; padding:1.25rem 1.5rem; border-bottom:1px solid rgba(240,237,228,0.05); cursor:pointer; transition:background 0.2s; }
+  .course-item:hover { background:rgba(245,196,0,0.05); }
+  .course-item.active-course { background:rgba(245,196,0,0.08); border-left:3px solid var(--yellow); }
+  .course-num { font-family:var(--mono); font-size:10px; color:var(--yellow); min-width:24px; }
+  .course-name { font-family:var(--cond); font-size:15px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; }
+  .course-duration { font-family:var(--mono); font-size:9px; color:var(--white-dim); letter-spacing:0.1em; }
+  .academy-stat-panel { padding:2rem; border-bottom:1px solid rgba(245,196,0,0.1); }
+  .stat-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:rgba(245,196,0,0.1); border:1px solid rgba(245,196,0,0.1); margin-top:1.5rem; }
+  .stat-cell { background:var(--black-3); padding:1.25rem 1rem; text-align:center; }
+  .stat-val { font-family:var(--cond); font-size:28px; font-weight:900; color:var(--yellow); display:block; }
+  .stat-label { font-family:var(--mono); font-size:8px; color:var(--white-dim); letter-spacing:0.15em; text-transform:uppercase; display:block; margin-top:4px; }
+  .enroll-block { padding:1.5rem 2rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  .enroll-text { font-size:12px; color:var(--white-dim); font-weight:300; line-height:1.5; }
+  .enroll-btn { background:var(--yellow); color:var(--black); font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:0.15em; padding:12px 20px; border:none; cursor:pointer; white-space:nowrap; text-transform:uppercase; clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%); transition:background 0.2s; text-decoration:none; display:inline-block; }
+  .enroll-btn:hover { background:#FFD600; }
+
+  /* PRICING */
+  #pricing { padding:5rem 3rem; background:var(--black-3); }
+  .pricing-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(245,196,0,0.08); border:1px solid rgba(245,196,0,0.08); margin-top:3rem; }
+  .price-card { background:var(--black-2); padding:2rem 1.5rem; position:relative; display:flex; flex-direction:column; transition:background 0.3s; }
+  .price-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--yellow); transform:scaleX(0); transform-origin:left; transition:transform 0.4s; }
+  .price-card:hover { background:var(--black-3); }
+  .price-card:hover::before { transform:scaleX(1); }
+  .price-tag-id { font-family:var(--mono); font-size:8px; color:var(--yellow); letter-spacing:0.2em; margin-bottom:1rem; }
+  .price-name { font-family:var(--cond); font-size:16px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.5rem; line-height:1.2; }
+  .price-duration { font-family:var(--mono); font-size:9px; color:var(--white-dim); letter-spacing:0.1em; margin-bottom:1.5rem; }
+  .price-amount { font-family:var(--cond); font-size:36px; font-weight:900; color:var(--yellow); line-height:1; margin-bottom:1.5rem; }
+  .price-amount sup { font-size:18px; vertical-align:top; margin-top:6px; }
+  .price-includes { list-style:none; flex:1; }
+  .price-includes li { font-size:12px; color:var(--white-dim); padding:6px 0; border-bottom:1px solid rgba(240,237,228,0.04); display:flex; align-items:flex-start; gap:8px; }
+  .price-includes li::before { content:'▸'; color:var(--yellow); font-size:10px; flex-shrink:0; margin-top:2px; }
+  .price-cta { display:block; text-align:center; background:transparent; border:1px solid rgba(245,196,0,0.3); color:var(--yellow); font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; padding:12px; margin-top:1.5rem; text-decoration:none; transition:all 0.2s; cursor:pointer; }
+  .price-cta:hover { background:rgba(245,196,0,0.08); border-color:var(--yellow); }
+
+  /* RATING */
+  #rating { padding:4rem 3rem; background:var(--black); border-top:1px solid rgba(245,196,0,0.1); border-bottom:1px solid rgba(245,196,0,0.1); }
+  .rating-wrapper { display:grid; grid-template-columns:auto 1fr auto; gap:4rem; align-items:center; }
+  .rating-score-block { text-align:center; }
+  .rating-big-score { font-family:var(--cond); font-size:72px; font-weight:900; color:var(--yellow); line-height:1; }
+  .rating-stars-display { display:flex; gap:4px; justify-content:center; margin:8px 0; }
+  .rsd-star { font-size:22px; color:var(--yellow); }
+  .rsd-star.half { position:relative; color:rgba(245,196,0,0.2); }
+  .rsd-star.half::before { content:'★'; position:absolute; left:0; top:0; width:50%; overflow:hidden; color:var(--yellow); }
+  .rating-total { font-family:var(--mono); font-size:9px; color:var(--white-dim); letter-spacing:0.15em; text-transform:uppercase; }
+  .rating-bars { flex:1; display:flex; flex-direction:column; gap:8px; }
+  .rbar-row { display:flex; align-items:center; gap:12px; }
+  .rbar-label { font-family:var(--mono); font-size:10px; color:var(--white-dim); min-width:50px; text-align:right; letter-spacing:0.05em; }
+  .rbar-track { flex:1; height:6px; background:rgba(245,196,0,0.1); position:relative; overflow:hidden; }
+  .rbar-fill { position:absolute; left:0; top:0; bottom:0; background:var(--yellow); transition:width 1s ease; }
+  .rbar-count { font-family:var(--mono); font-size:9px; color:var(--white-dim); min-width:30px; }
+  .rating-action-block { display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .rating-action-label { font-family:var(--mono); font-size:9px; color:var(--yellow); letter-spacing:0.2em; text-transform:uppercase; text-align:center; }
+  .stars-widget { display:flex; gap:6px; }
+  .star-btn { background:none; border:none; cursor:pointer; font-size:30px; color:rgba(245,196,0,0.2); transition:color 0.15s, transform 0.15s; line-height:1; padding:4px; }
+  .star-btn:hover, .star-btn.hovered, .star-btn.selected { color:var(--yellow); transform:scale(1.15); }
+  .rating-submitted-msg { font-family:var(--mono); font-size:10px; color:var(--yellow); letter-spacing:0.15em; text-transform:uppercase; text-align:center; display:none; }
+
+  /* BOOKING */
+  #booking { padding:5rem 3rem; background:var(--black-3); }
+  .booking-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:4rem; margin-top:3rem; align-items:start; }
+  .booking-intro { font-size:15px; color:var(--white-dim); line-height:1.7; font-weight:300; margin-bottom:2rem; }
+  .booking-features { display:flex; flex-direction:column; gap:1px; background:rgba(245,196,0,0.05); }
+  .booking-feature { background:var(--black-2); padding:1rem 1.5rem; display:flex; align-items:center; gap:1rem; }
+  .bf-icon { font-size:18px; min-width:28px; text-align:center; }
+  .bf-text { font-size:12px; color:var(--white-dim); line-height:1.4; }
+  .bf-text strong { color:var(--white); display:block; font-family:var(--cond); font-size:14px; letter-spacing:0.03em; text-transform:uppercase; }
+  .booking-form-wrap { background:var(--black-2); border:1px solid rgba(245,196,0,0.15); padding:2.5rem; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .form-field { margin-bottom:1.25rem; }
+  .form-label { display:block; font-family:var(--mono); font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--yellow); margin-bottom:8px; }
+  .form-input, .form-select, .form-textarea { width:100%; background:var(--black-3); border:1px solid rgba(245,196,0,0.15); color:var(--white); font-family:var(--mono); font-size:12px; padding:12px 14px; outline:none; transition:border-color 0.2s; appearance:none; }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color:var(--yellow); }
+  .form-textarea { min-height:100px; resize:vertical; }
+  .form-select option { background:var(--black-3); }
+  .workshop-toggle { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(245,196,0,0.1); }
+  .workshop-opt { display:none; }
+  .workshop-opt + label { display:flex; flex-direction:column; gap:4px; padding:1rem; background:var(--black-3); cursor:pointer; transition:background 0.2s; border:1px solid transparent; }
+  .workshop-opt:checked + label { background:rgba(245,196,0,0.08); border-color:var(--yellow); }
+  .workshop-opt + label .wl-name { font-family:var(--cond); font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; }
+  .workshop-opt + label .wl-addr { font-family:var(--mono); font-size:9px; color:var(--white-dim); letter-spacing:0.08em; }
+  .form-submit-btn { width:100%; background:var(--yellow); color:var(--black); border:none; font-family:var(--cond); font-size:16px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:16px; cursor:pointer; clip-path:polygon(16px 0%,100% 0%,calc(100% - 16px) 100%,0% 100%); transition:background 0.2s; margin-top:0.5rem; }
+  .form-submit-btn:hover { background:#FFD600; }
+  .form-success { display:none; padding:2rem; text-align:center; }
+  .form-success-icon { font-size:40px; margin-bottom:1rem; }
+  .form-success-title { font-family:var(--cond); font-size:22px; font-weight:700; text-transform:uppercase; color:var(--yellow); margin-bottom:0.5rem; }
+  .form-success-text { font-size:13px; color:var(--white-dim); line-height:1.6; }
+  .wa-followup { display:inline-flex; align-items:center; gap:10px; margin-top:1.5rem; background:#25D366; color:#fff; padding:12px 20px; font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; font-weight:700; }
+  .wa-followup:hover { background:#20bd5a; }
+
+  /* LOCATIONS */
+  #locations { padding:5rem 3rem; background:var(--black); }
+  .locations-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:rgba(245,196,0,0.08); margin-top:3rem; }
+  .location-card { background:var(--black-2); padding:2rem; position:relative; }
+  .location-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--yellow); transform:scaleX(0); transform-origin:left; transition:transform 0.4s; }
+  .location-card:hover::before { transform:scaleX(1); }
+  .loc-id { font-family:var(--mono); font-size:8px; color:var(--yellow); letter-spacing:0.2em; margin-bottom:1rem; }
+  .loc-name { font-family:var(--cond); font-size:20px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:1.5rem; }
+  .loc-detail { display:flex; align-items:flex-start; gap:10px; margin-bottom:1rem; }
+  .loc-icon { font-size:14px; margin-top:2px; min-width:20px; }
+  .loc-info { font-size:12px; color:var(--white-dim); line-height:1.6; font-family:var(--mono); letter-spacing:0.05em; }
+  .loc-info a { color:var(--yellow); text-decoration:none; display:block; }
+  .loc-info a:hover { text-decoration:underline; }
+  .loc-actions { display:flex; flex-direction:column; gap:8px; margin-top:1.5rem; }
+  .loc-cta { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:10px; letter-spacing:0.15em; color:var(--yellow); text-decoration:none; transition:gap 0.2s; }
+  .loc-cta:hover { gap:14px; }
+  .loc-maps-btn { display:inline-flex; align-items:center; gap:8px; background:rgba(245,196,0,0.08); border:1px solid rgba(245,196,0,0.25); color:var(--yellow); padding:10px 14px; font-family:var(--mono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; transition:all 0.2s; }
+  .loc-maps-btn:hover { background:rgba(245,196,0,0.15); border-color:var(--yellow); }
+
+  /* FOOTER */
+  footer { background:var(--black-2); border-top:1px solid rgba(245,196,0,0.2); padding:2rem 3rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+  .footer-brand { font-family:var(--cond); font-size:18px; font-weight:900; letter-spacing:0.05em; }
+  .footer-brand span { color:var(--yellow); }
+  .footer-copy { font-family:var(--mono); font-size:9px; color:var(--white-dim); letter-spacing:0.12em; line-height:1.7; text-align:center; }
+  .footer-status { display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:9px; color:var(--yellow); letter-spacing:0.1em; }
+  .footer-status::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--yellow); animation:pulse 2s infinite; }
+
+  /* WA FLOAT */
+  .wa-float { position:fixed; bottom:2rem; right:2rem; z-index:999; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+  .wa-float-btn { width:52px; height:52px; border-radius:50%; background:#25D366; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(37,211,102,0.4); transition:transform 0.2s; text-decoration:none; font-size:24px; }
+  .wa-float-btn:hover { transform:scale(1.08); }
+  .wa-float-label { background:var(--black-2); border:1px solid rgba(245,196,0,0.2); padding:6px 12px; font-family:var(--mono); font-size:9px; letter-spacing:0.15em; color:var(--white-dim); text-transform:uppercase; opacity:0; transform:translateX(8px); transition:all 0.2s; pointer-events:none; white-space:nowrap; }
+  .wa-float:hover .wa-float-label { opacity:1; transform:translateX(0); }
+
+  /* RESPONSIVE */
+  @media (max-width:900px) {
+    #boot { grid-template-columns:1fr; }
+    .boot-right { min-height:280px; }
+    .expertise-layout, .expertise-layout.reverse { grid-template-columns:1fr; direction:ltr; }
+    .academy-layout { grid-template-columns:1fr; }
+    .booking-grid { grid-template-columns:1fr; }
+    .locations-grid { grid-template-columns:1fr; }
+    .pricing-grid { grid-template-columns:1fr 1fr; }
+    .flow-steps { grid-template-columns:1fr 1fr; }
+    .rating-wrapper { grid-template-columns:1fr; gap:2rem; }
+    nav { padding:0 1rem; }
+    .nav-links { display:none; }
+    .sys-divider { padding:1.5rem; }
+    .expertise-section, #flow, #academy, #pricing, #booking, #locations, #rating, #carrosserie, #peinture, #clim, #programmation { padding:3rem 1.5rem; }
+    .form-row { grid-template-columns:1fr; }
+  }
+  @media (max-width:520px) {
+    .flow-steps { grid-template-columns:1fr !important; }
+    .flow-step::after { display:none !important; }
+    .pricing-grid { grid-template-columns:1fr; }
+    .workshop-toggle { grid-template-columns:1fr; }
+    .panel-stats { grid-template-columns:1fr 1fr; }
+    footer { flex-direction:column; align-items:flex-start; }
+  }
+</style>
+<style>
+.nav-burger{display:none;background:none;border:1px solid var(--yellow-dim,#8a7000);color:var(--yellow);font-size:20px;width:40px;height:36px;cursor:pointer;margin-left:.6rem}
+@media(max-width:900px){.nav-burger{display:block}
+nav{flex-wrap:wrap}
+.nav-links.open{display:flex!important;flex-direction:column;gap:0;position:absolute;top:56px;left:0;right:0;background:var(--black-2,#111110);border-bottom:1px solid var(--yellow-dim,#8a7000);z-index:200}
+.nav-links.open li a{display:block;padding:14px 1.4rem;font-size:12px;border-top:1px solid var(--white-ghost,rgba(240,237,228,.08))}}
+.nav-links a.cur{color:var(--yellow)}
+.hub{padding:4rem 2rem;background:var(--black-2);display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;max-width:1100px;margin:auto}
+.hub a{display:block;padding:1.6rem;border:1px solid var(--white-ghost,rgba(240,237,228,.1));background:var(--black-3,#1a1a17);text-decoration:none;color:var(--white)}
+.hub a:hover{border-color:var(--yellow)}.hub b{display:block;font-family:var(--cond);font-size:22px;color:var(--yellow);margin-bottom:.4rem}
+.hub span{font-family:var(--body);color:var(--white-dim);font-size:14px}
+</style></head>
+<body>
+<nav>
+<a href="index.html" class="nav-logo" style="text-decoration:none;display:flex;align-items:center;"><img src="assets/img-96da6a4f.jpg" alt="Garage SPARK AUTO" style="height:38px;width:auto;object-fit:contain;display:block;"></a>
+<ul class="nav-links" id="nav-links"><li><a href="index.html">Accueil</a></li><li><a href="services.html" class="cur">Services</a></li><li><a href="catalogue.html">Pièces</a></li><li><a href="academy.html">Formation</a></li><li><a href="reservation.html#booking">Réservation</a></li><li><a href="reservation.html#suivi">Suivi</a></li></ul>
+<div class="nav-status"><span class="status-dot">SYSTÈME ACTIF</span><a href="reservation.html#booking" class="nav-cta">▶ PRENDRE RDV</a><button class="nav-burger" id="nav-burger" aria-label="Menu">☰</button></div>
+</nav>
+<div style="height:56px"></div>
+<section id="mecanique" class="expertise-section">
+  <div class="section-header">
+    <div class="section-index">02</div>
+    <div class="section-meta">
+      <div class="section-code">// MÉCANIQUE AUTOMOBILE</div>
+      <h2 class="section-title">Réparation &<br>Entretien Véhicules</h2>
+    </div>
+  </div>
+  <div class="expertise-layout">
+    <div class="expertise-content">
+      <p class="expertise-lead">Services mécaniques complets pour véhicules de toutes marques. Notre atelier maîtrise l'ensemble des interventions sur moteurs essence et diesel, des entretiens courants aux réparations complexes. Chaque intervention est précédée d'un diagnostic complet pour garantir une prise en charge optimale.</p>
+      <div class="expertise-points">
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Entretien courant</strong>Vidanges, filtres, bougies, courroies d'accessoires, révisions périodiques selon le carnet constructeur.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Système de freinage</strong>Remplacement de plaquettes, disques, tambours, flexibles et liquide de frein. Contrôle du circuit complet.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Suspension & direction</strong>Amortisseurs, rotules, triangles, biellettes, géométrie et parallélisme des roues.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Distribution & moteur</strong>Remplacement de courroie de distribution, joints de culasse, pistons et réparations moteur approfondies.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Transmission</strong>Boîtes de vitesse manuelles et automatiques, différentiels, arbres de transmission et joints homocinétiques.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Climatisation</strong>Recharge de gaz, remplacement de compresseur, détection et réparation des fuites du circuit climatisation.</div></div>
+      </div>
+    </div>
+    <div class="expertise-panel">
+      <div class="panel-id">// STATS ATELIER — MÉCANIQUE</div>
+      <div class="panel-stats">
+        <div class="panel-stat"><span class="ps-val">500+</span><span class="ps-label">Véhicules traités</span></div>
+        <div class="panel-stat"><span class="ps-val">24H</span><span class="ps-label">Délai moyen</span></div>
+        <div class="panel-stat"><span class="ps-val">100%</span><span class="ps-label">Marques couvertes</span></div>
+        <div class="panel-stat"><span class="ps-val">2</span><span class="ps-label">Ateliers équipés</span></div>
+      </div>
+      <ul class="panel-feature-list">
+        <li>Scanner OBD-II professionnel avant toute intervention</li>
+        <li>Pièces de qualité origine ou équivalent certifié</li>
+        <li>Devis détaillé fourni avant engagement</li>
+        <li>Garantie sur les pièces et la main d'œuvre</li>
+        <li>Véhicules essence, diesel et hybrides</li>
+      </ul>
+      <a href="reservation.html#booking" class="expertise-cta">▶ RÉSERVER UN DIAGNOSTIC →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- EXPERTISE 2 — MÉCATRONIQUE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sys-divider">
+  <span class="sys-divider-code">SYS.03</span>
+  <div class="sys-divider-line"></div>
+  <span class="sys-divider-title">Mécatronique</span>
+  <div class="sys-divider-line" style="background:linear-gradient(to left,rgba(245,196,0,0.3),transparent)"></div>
+  <span class="sys-divider-code">EXPERTISE</span>
+</div>
+
+<section id="mecatronique" class="expertise-section">
+  <div class="section-header">
+    <div class="section-index">03</div>
+    <div class="section-meta">
+      <div class="section-code">// MÉCATRONIQUE AVANCÉE</div>
+      <h2 class="section-title">Électronique &<br>Systèmes Embarqués</h2>
+    </div>
+  </div>
+  <div class="expertise-layout reverse">
+    <div class="expertise-panel">
+      <div class="panel-id">// SYSTÈMES DIAGNOSTIQUÉS</div>
+      <div class="panel-stats">
+        <div class="panel-stat"><span class="ps-val">ECU</span><span class="ps-label">Programmation</span></div>
+        <div class="panel-stat"><span class="ps-val">OBD</span><span class="ps-label">Scan II / III</span></div>
+        <div class="panel-stat"><span class="ps-val">ABS</span><span class="ps-label">Antibloquage</span></div>
+        <div class="panel-stat"><span class="ps-val">SRS</span><span class="ps-label">Airbags</span></div>
+      </div>
+      <ul class="panel-feature-list">
+        <li>Lecture et effacement des codes défaut multi-systèmes</li>
+        <li>Reprogrammation et mise à jour des calculateurs</li>
+        <li>Diagnostic des capteurs et actionneurs électroniques</li>
+        <li>Réparation des faisceaux électriques et connectiques</li>
+        <li>Analyse oscilloscopique des signaux moteur</li>
+        <li>Intervention sur tous systèmes électroniques embarqués</li>
+      </ul>
+      <a href="reservation.html#booking" class="expertise-cta">
+      <div style="margin-top:1.5rem;padding:10px 14px;border-left:2px solid rgba(245,196,0,0.2);background:rgba(245,196,0,0.03);"><span style="font-family:var(--mono);font-size:9px;color:rgba(240,237,228,0.6);letter-spacing:0.12em;text-transform:uppercase;">nb // une formation est disponible pour ce domaine — <a href='#academy' style='color:rgba(245,196,0,0.7);text-decoration:none;'>voir les programmes</a></span></div>
+      <a href="reservation.html#booking" class="expertise-cta">▶ DEMANDER UNE EXPERTISE →</a>
+    </div>
+    <div class="expertise-content">
+      <p class="expertise-lead">Spécialisation avancée à la croisée de la mécanique, de l'électronique et des logiciels embarqués. SPARK AUTO maîtrise les systèmes électroniques des véhicules modernes, des plus simples aux architectures les plus complexes. Un domaine qui exige une formation continue et un équipement de pointe.</p>
+      <div class="expertise-points">
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Diagnostic électronique avancé</strong>Connexion multi-protocoles (CAN, LIN, FlexRay), lecture complète des systèmes et cartographie des défauts.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Programmation ECU</strong>Reprogrammation des calculateurs moteur, boîte de vitesse et carrosserie. Mise à jour firmware constructeur.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Systèmes de sécurité</strong>Diagnostic et réparation ABS, ESP, airbags (SRS), systèmes d'aide à la conduite (ADAS).</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Injection électronique</strong>Common Rail diesel, injection directe essence, dépollution (FAP, EGR, AdBlue) et systèmes turbo.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Électricité embarquée</strong>Diagnostic et réparation des faisceaux, multiplexage, systèmes multimédia et interfaces de confort.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- EXPERTISE 3 — CONSEIL ACHAT -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sys-divider">
+  <span class="sys-divider-code">SYS.04</span>
+  <div class="sys-divider-line"></div>
+  <span class="sys-divider-title">Conseil Achat Véhicule</span>
+  <div class="sys-divider-line" style="background:linear-gradient(to left,rgba(245,196,0,0.3),transparent)"></div>
+  <span class="sys-divider-code">EXPERTISE</span>
+</div>
+
+<section id="conseil" class="expertise-section">
+  <div class="section-header">
+    <div class="section-index">04</div>
+    <div class="section-meta">
+      <div class="section-code">// CONSEIL ACHAT VÉHICULE</div>
+      <h2 class="section-title">Achetez<br>Sans Risque</h2>
+    </div>
+  </div>
+  <div class="expertise-layout">
+    <div class="expertise-content">
+      <p class="expertise-lead">Avant tout achat de véhicule d'occasion, une inspection professionnelle est indispensable. Nos experts SPARK AUTO vous protègent des mauvaises surprises : défauts cachés, accidents non déclarés, problèmes électroniques dissimulés. Un investissement qui peut vous faire économiser des centaines d'euros.</p>
+      <div class="expertise-points">
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Inspection pré-achat complète</strong>Examen visuel, mécanique et électronique du véhicule avant signature de tout acte d'achat.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Bilan électronique OBD</strong>Lecture des codes défaut présents et historiques pour révéler les problèmes passés ou en cours.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Vérification de l'état général</strong>Carrosserie, châssis, pneumatiques, éclairage, intérieur. Détection des réparations masquées.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Rapport d'expertise détaillé</strong>Document complet remis au client avec liste des points contrôlés, anomalies relevées et recommandations.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Conseil de négociation</strong>Sur la base du rapport, nos experts vous conseillent sur le juste prix et les arguments de négociation.</div></div>
+      </div>
+    </div>
+    <div class="expertise-panel">
+      <div class="panel-id">// PROTOCOLE D'INSPECTION</div>
+      <div class="panel-stats">
+        <div class="panel-stat"><span class="ps-val">80+</span><span class="ps-label">Points vérifiés</span></div>
+        <div class="panel-stat"><span class="ps-val">2H</span><span class="ps-label">Durée inspection</span></div>
+        <div class="panel-stat"><span class="ps-val">100%</span><span class="ps-label">Rapport écrit</span></div>
+        <div class="panel-stat"><span class="ps-val">0</span><span class="ps-label">Mauvaises surprises</span></div>
+      </div>
+      <ul class="panel-feature-list">
+        <li>Valable pour toutes marques et tous modèles</li>
+        <li>Véhicule inspecté dans notre atelier ou sur site</li>
+        <li>Rapport remis avant tout engagement financier</li>
+        <li>Service disponible sur rendez-vous sous 48h</li>
+        <li>Idéal pour véhicules importés et occasions</li>
+      </ul>
+      <a href="reservation.html#booking" class="expertise-cta">▶ PRENDRE RENDEZ-VOUS →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- EXPERTISE 4 — PIÈCES DE RECHANGE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sys-divider">
+  <span class="sys-divider-code">SYS.05</span>
+  <div class="sys-divider-line"></div>
+  <span class="sys-divider-title">Pièces de Rechange</span>
+  <div class="sys-divider-line" style="background:linear-gradient(to left,rgba(245,196,0,0.3),transparent)"></div>
+  <span class="sys-divider-code">SUR COMMANDE</span>
+</div>
+
+<section id="pieces" class="expertise-section">
+  <div class="section-header">
+    <div class="section-index">05</div>
+    <div class="section-meta">
+      <div class="section-code">// FOURNITURE DE PIÈCES AUTOMOBILES</div>
+      <h2 class="section-title">Pièces Toutes<br>Marques</h2>
+    </div>
+  </div>
+  <div class="expertise-layout reverse">
+    <div class="expertise-panel">
+      <div class="panel-id">// CATALOGUE — SUR COMMANDE UNIQUEMENT</div>
+      <div class="panel-stats">
+        <div class="panel-stat"><span class="ps-val">∞</span><span class="ps-label">Marques</span></div>
+        <div class="panel-stat"><span class="ps-val">100%</span><span class="ps-label">Compatible</span></div>
+        <div class="panel-stat"><span class="ps-val">OEM</span><span class="ps-label">Qualité origine</span></div>
+        <div class="panel-stat"><span class="ps-val">48H</span><span class="ps-label">Délai commande</span></div>
+      </div>
+      <ul class="panel-feature-list">
+        <li>Pièces d'origine constructeur (OEM)</li>
+        <li>Équivalents certifiés de haute qualité</li>
+        <li>Moteur, freinage, suspension, transmission</li>
+        <li>Électronique embarquée et capteurs</li>
+        <li>Carrosserie et éléments de châssis</li>
+        <li>Commande basée sur la référence exacte de votre véhicule</li>
+      </ul>
+      <a href="reservation.html#booking" class="expertise-cta">▶ PASSER UNE COMMANDE →</a>
+    </div>
+    <div class="expertise-content">
+      <p class="expertise-lead">SPARK AUTO vous fournit des pièces de rechange pour tous véhicules, toutes marques, en qualité d'origine ou équivalent certifié. Pour garantir une compatibilité totale, chaque commande est traitée sur la base des spécifications exactes de votre véhicule : marque, modèle, année, numéro de série moteur.</p>
+      <div class="expertise-points">
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Commande sur mesure uniquement</strong>Aucune pièce n'est vendue en stock sans vérification. Chaque commande est validée selon les références constructeur de votre véhicule.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Compatibilité garantie</strong>Nos techniciens vérifient la référence exacte avant commande pour éliminer tout risque d'erreur de pièce.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Toutes marques</strong>Toyota, Renault, Peugeot, Mercedes, BMW, Volkswagen, Nissan, Hyundai, Kia, Ford, Honda et toutes autres marques.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Qualité certifiée</strong>Pièces d'origine (OEM) ou équivalents de qualité certifiée répondant aux normes constructeur.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Suivi de commande</strong>Vous êtes informé à chaque étape : confirmation, approvisionnement, disponibilité et livraison en atelier.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- EXPERTISE 5 — CARROSSERIE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sys-divider">
+  <span class="sys-divider-code">SYS.05-B</span>
+  <div class="sys-divider-line"></div>
+  <span class="sys-divider-title">Carrosserie</span>
+  <div class="sys-divider-line" style="background:linear-gradient(to left,rgba(245,196,0,0.3),transparent)"></div>
+  <span class="sys-divider-code">EXPERTISE</span>
+</div>
+
+<section id="carrosserie" class="expertise-section">
+  <div class="section-header">
+    <div class="section-index">05B</div>
+    <div class="section-meta">
+      <div class="section-code">// SERVICE CARROSSERIE</div>
+      <h2 class="section-title">Réparation<br>Carrosserie</h2>
+    </div>
+  </div>
+  <div class="expertise-layout">
+    <div class="expertise-content">
+      <p class="expertise-lead">SPARK AUTO prend en charge la remise en état complète de votre carrosserie après un accident, un choc ou une dégradation. Notre atelier dispose des équipements nécessaires pour restituer à votre véhicule son aspect d'origine, avec un soin particulier apporté à chaque intervention.</p>
+      <div class="expertise-points">
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Réparation de carrosserie</strong>Débosselage, redressage de tôle, traitement des impacts et remise en forme des éléments de carrosserie endommagés.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Remplacement de pièces</strong>Remplacement de pare-chocs, ailes, capots, portes et tout élément structurel ou esthétique de la carrosserie.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Traitement anti-corrosion</strong>Protection et traitement des zones exposées à la rouille pour garantir la durabilité de votre véhicule.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Finitions professionnelles</strong>Sablage, apprêt, masticage et préparation des surfaces avant peinture pour un rendu parfait.</div></div>
+      </div>
+    </div>
+    <div class="expertise-panel">
+      <div class="panel-id">// SERVICE CARROSSERIE</div>
+      <div class="panel-stats">
+        <div class="panel-stat"><span class="ps-val">100%</span><span class="ps-label">Résultat origine</span></div>
+        <div class="panel-stat"><span class="ps-val">Pro</span><span class="ps-label">Équipements</span></div>
+        <div class="panel-stat"><span class="ps-val">Devis</span><span class="ps-label">Gratuit</span></div>
+        <div class="panel-stat"><span class="ps-val">2</span><span class="ps-label">Ateliers</span></div>
+      </div>
+      <ul class="panel-feature-list">
+        <li>Débosselage sans peinture (PDR) sur petits impacts</li>
+        <li>Redressage de tôle sur éléments déformés</li>
+        <li>Remplacement des pièces irréparables</li>
+        <li>Traitement de fond anti-corrosion</li>
+        <li>Préparation de surface avant peinture</li>
+        <li>Devis gratuit avant toute intervention</li>
+      </ul>
+      <a href="reservation.html#booking" class="expertise-cta">
+      <div style="margin-top:1.5rem;padding:10px 14px;border-left:2px solid rgba(245,196,0,0.2);background:rgba(245,196,0,0.03);"><span style="font-family:var(--mono);font-size:9px;color:rgba(240,237,228,0.6);letter-spacing:0.12em;text-transform:uppercase;">nb // une formation est disponible pour ce domaine — <a href='#academy' style='color:rgba(245,196,0,0.7);text-decoration:none;'>voir les programmes</a></span></div>
+      <a href="reservation.html#booking" class="expertise-cta">▶ DEMANDER UN DEVIS →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- EXPERTISE 6 — PEINTURE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sys-divider">
+  <span class="sys-divider-code">SYS.05-C</span>
+  <div class="sys-divider-line"></div>
+  <span class="sys-divider-title">Peinture Automobile</span>
+  <div class="sys-divider-line" style="background:linear-gradient(to left,rgba(245,196,0,0.3),transparent)"></div>
+  <span class="sys-divider-code">EXPERTISE</span>
+</div>
+
+<section id="peinture" class="expertise-section">
+  <div class="section-header">
+    <div class="section-index">05C</div>
+    <div class="section-meta">
+      <div class="section-code">// SERVICE PEINTURE</div>
+      <h2 class="section-title">Peinture &<br>Laquage Complet</h2>
+    </div>
+  </div>
+  <div class="expertise-layout reverse">
+    <div class="expertise-panel">
+      <div class="panel-id">// PEINTURE PROFESSIONNELLE</div>
+      <div class="panel-stats">
+        <div class="panel-stat"><span class="ps-val">OEM</span><span class="ps-label">Teintes origine</span></div>
+        <div class="panel-stat"><span class="ps-val">100%</span><span class="ps-label">Couverture</span></div>
+        <div class="panel-stat"><span class="ps-val">Laque</span><span class="ps-label">Haute qualité</span></div>
+        <div class="panel-stat"><span class="ps-val">Fini</span><span class="ps-label">Show-room</span></div>
+      </div>
+      <ul class="panel-feature-list">
+        <li>Peinture complète du véhicule (full respray)</li>
+        <li>Respect des codes couleur constructeur</li>
+        <li>Application en cabine de peinture professionnelle</li>
+        <li>Vernis de protection haute résistance</li>
+        <li>Retouches localisées sur zones abîmées</li>
+        <li>Polissage et lustrage final inclus</li>
+      </ul>
+      <a href="reservation.html#booking" class="expertise-cta">
+      <div style="margin-top:1.5rem;padding:10px 14px;border-left:2px solid rgba(245,196,0,0.2);background:rgba(245,196,0,0.03);"><span style="font-family:var(--mono);font-size:9px;color:rgba(240,237,228,0.6);letter-spacing:0.12em;text-transform:uppercase;">nb // une formation est disponible pour ce domaine — <a href='#academy' style='color:rgba(245,196,0,0.7);text-decoration:none;'>voir les programmes</a></span></div>
+      <a href="reservation.html#booking" class="expertise-cta">▶ DEMANDER UN DEVIS →</a>
+    </div>
+    <div class="expertise-content">
+      <p class="expertise-lead">Notre service peinture automobile offre une remise à neuf complète ou partielle de la teinte de votre véhicule. Du simple retouche à la refonte totale (full respray), nos techniciens peinture utilisent des produits de haute qualité et respectent les codes couleur d'origine de chaque constructeur.</p>
+      <div class="expertise-points">
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Peinture complète (full respray)</strong>Application d'une nouvelle couche de peinture sur l'ensemble de la carrosserie pour un résultat uniforme et neuf.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Respect des codes couleur</strong>Utilisation des codes couleur constructeur pour une correspondance parfaite avec la teinte d'origine du véhicule.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Vernis et protection</strong>Application de vernis de protection pour préserver la teinte et garantir une durée de vie maximale de la peinture.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Retouches localisées</strong>Intervention précise sur les zones rayées, ébréchées ou écaillées sans nécessiter une refonte totale.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Finitions show-room</strong>Polissage, lustrage et traitement final pour un rendu brillant et professionnel digne d'un véhicule neuf.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- EXPERTISE 7 — CLIMATISATION -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sys-divider">
+  <span class="sys-divider-code">SYS.05-D</span>
+  <div class="sys-divider-line"></div>
+  <span class="sys-divider-title">Climatisation Automobile</span>
+  <div class="sys-divider-line" style="background:linear-gradient(to left,rgba(245,196,0,0.3),transparent)"></div>
+  <span class="sys-divider-code">EXPERTISE</span>
+</div>
+
+<section id="clim" class="expertise-section">
+  <div class="section-header">
+    <div class="section-index">05D</div>
+    <div class="section-meta">
+      <div class="section-code">// SERVICE CLIMATISATION</div>
+      <h2 class="section-title">Climatisation &<br>Confort Thermique</h2>
+    </div>
+  </div>
+  <div class="expertise-layout">
+    <div class="expertise-content">
+      <p class="expertise-lead">Indispensable sous le climat togolais, la climatisation de votre véhicule mérite une attention particulière. SPARK AUTO prend en charge l'ensemble des interventions sur votre système de climatisation : du diagnostic initial à la remise en service complète, en passant par la réparation du compresseur et la recharge en gaz réfrigérant.</p>
+      <div class="expertise-points">
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Réparation du compresseur</strong>Diagnostic, réparation ou remplacement du compresseur de climatisation — pièce maîtresse du système de refroidissement.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Recharge en gaz réfrigérant</strong>Recharge du circuit climatisation avec le gaz réfrigérant conforme à votre véhicule (R134a ou R1234yf) pour une efficacité optimale.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Nettoyage du circuit d'air</strong>Désinfection et nettoyage des conduits, filtres et évaporateur pour éliminer bactéries, moisissures et mauvaises odeurs.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Détection des fuites</strong>Contrôle complet de l'étanchéité du circuit pour détecter et colmater toute fuite avant recharge.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Remplacement des composants</strong>Condenseur, détendeur, filtre déshydrateur, ventilateur — remplacement de tout composant défaillant du circuit.</div></div>
+      </div>
+    </div>
+    <div class="expertise-panel">
+      <div class="panel-id">// CLIMATISATION — INTERVENTIONS</div>
+      <div class="panel-stats">
+        <div class="panel-stat"><span class="ps-val">R134</span><span class="ps-label">Gaz réfrigérant</span></div>
+        <div class="panel-stat"><span class="ps-val">100%</span><span class="ps-label">Efficacité</span></div>
+        <div class="panel-stat"><span class="ps-val">Clean</span><span class="ps-label">Circuit nettoyé</span></div>
+        <div class="panel-stat"><span class="ps-val">Rapide</span><span class="ps-label">Intervention</span></div>
+      </div>
+      <ul class="panel-feature-list">
+        <li>Diagnostic complet du système de climatisation</li>
+        <li>Réparation ou remplacement du compresseur</li>
+        <li>Recharge gaz réfrigérant R134a / R1234yf</li>
+        <li>Nettoyage et désinfection du circuit d'air</li>
+        <li>Contrôle d'étanchéité avant recharge</li>
+        <li>Remplacement de condenseur, détendeur, filtre</li>
+      </ul>
+      <a href="reservation.html#booking" class="expertise-cta">
+      <div style="margin-top:1.5rem;padding:10px 14px;border-left:2px solid rgba(245,196,0,0.2);background:rgba(245,196,0,0.03);"><span style="font-family:var(--mono);font-size:9px;color:rgba(240,237,228,0.6);letter-spacing:0.12em;text-transform:uppercase;">nb // une formation est disponible pour ce domaine — <a href='#academy' style='color:rgba(245,196,0,0.7);text-decoration:none;'>voir les programmes</a></span></div>
+      <a href="reservation.html#booking" class="expertise-cta">▶ RÉSERVER UNE INTERVENTION →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- EXPERTISE 8 — PROGRAMMATION -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sys-divider">
+  <span class="sys-divider-code">SYS.05-E</span>
+  <div class="sys-divider-line"></div>
+  <span class="sys-divider-title">Programmation Automobile</span>
+  <div class="sys-divider-line" style="background:linear-gradient(to left,rgba(245,196,0,0.3),transparent)"></div>
+  <span class="sys-divider-code">EXPERTISE</span>
+</div>
+
+<section id="programmation" class="expertise-section">
+  <div class="section-header">
+    <div class="section-index">05E</div>
+    <div class="section-meta">
+      <div class="section-code">// SERVICE PROGRAMMATION</div>
+      <h2 class="section-title">Programmation &<br>Codage Automobile</h2>
+    </div>
+  </div>
+  <div class="expertise-layout reverse">
+    <div class="expertise-panel">
+      <div class="panel-id">// PROGRAMMATION — SYSTÈMES</div>
+      <div class="panel-stats">
+        <div class="panel-stat"><span class="ps-val">Clé</span><span class="ps-label">Programmation</span></div>
+        <div class="panel-stat"><span class="ps-val">ECU</span><span class="ps-label">Codage</span></div>
+        <div class="panel-stat"><span class="ps-val">BVA</span><span class="ps-label">Boîte auto</span></div>
+        <div class="panel-stat"><span class="ps-val">100%</span><span class="ps-label">Compatibilité</span></div>
+      </div>
+      <ul class="panel-feature-list">
+        <li>Programmation de clé de démarrage / télécommande</li>
+        <li>Codage et initialisation mémoire véhicule</li>
+        <li>Programmation de boîte de vitesse automatique</li>
+        <li>Programmation et configuration des calculateurs (ECU)</li>
+        <li>Apprentissage de clé sur véhicules immobilisés</li>
+        <li>Compatible toutes marques et modèles récents</li>
+      </ul>
+      <a href="reservation.html#booking" class="expertise-cta">
+      <div style="margin-top:1.5rem;padding:10px 14px;border-left:2px solid rgba(245,196,0,0.2);background:rgba(245,196,0,0.03);"><span style="font-family:var(--mono);font-size:9px;color:rgba(240,237,228,0.6);letter-spacing:0.12em;text-transform:uppercase;">nb // une formation est disponible pour ce domaine — <a href='#academy' style='color:rgba(245,196,0,0.7);text-decoration:none;'>voir les programmes</a></span></div>
+      <a href="reservation.html#booking" class="expertise-cta">▶ DEMANDER UNE PROGRAMMATION →</a>
+    </div>
+    <div class="expertise-content">
+      <p class="expertise-lead">La programmation automobile est un domaine de haute technicité qui requiert des équipements spécialisés et une expertise solide. SPARK AUTO maîtrise les protocoles de programmation des systèmes électroniques embarqués modernes : clés, mémoires, boîtes de vitesse automatiques et calculateurs de toutes marques.</p>
+      <div class="expertise-points">
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Programmation de clé</strong>Codage et apprentissage de clés de démarrage, télécommandes et badges d'accès pour tous véhicules, y compris les modèles récents à clé de proximité.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Programmation mémoire</strong>Initialisation et configuration des mémoires électroniques embarquées : réinitialisation des sièges, volant, rétroviseurs et systèmes personnalisés.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Programmation boîte automatique</strong>Configuration et adaptation des paramètres de la boîte de vitesse automatique pour un fonctionnement optimal et adapté au véhicule.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Programmation calculateur / lecteur</strong>Codage, configuration et mise à jour des unités de contrôle électronique (UCE/ECU) après remplacement ou modification.</div></div>
+        <div class="expertise-point"><span class="ep-bullet">▸</span><div class="ep-text"><strong>Toutes marques</strong>Toyota, Mercedes, BMW, Renault, Peugeot, Volkswagen, Hyundai, Ford, Honda et toutes marques compatibles avec nos systèmes de programmation.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- FLOW / PROTOCOLE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sys-divider">
+  <span class="sys-divider-code">SYS.06</span>
+  <div class="sys-divider-line"></div>
+  <span class="sys-divider-title">Protocole d'Intervention</span>
+  <div class="sys-divider-line" style="background:linear-gradient(to left,rgba(245,196,0,0.3),transparent)"></div>
+  <span class="sys-divider-code">PIPELINE</span>
+</div>
+
+<footer>
+  <div class="footer-brand">GARAGE <span>SP▲RK</span> AUTO</div>
+  <div class="footer-copy">© 2026 SPARK AUTO — LOMÉ, TOGO<br>Ablogamé : +228 92 37 00 41 / +228 93 70 99 92 &nbsp;|&nbsp; Dévikinmé : +228 72 66 50 84<br>Tous droits réservés — Système v5.1</div>
+  <div class="footer-status">SYSTÈME EN LIGNE</div>
+</footer>
+
+<!-- WA FLOAT -->
+<div class="wa-float">
+  <span class="wa-float-label">WhatsApp suivi</span>
+  <a href="https://wa.me/22893709992" class="wa-float-btn" title="WhatsApp SPARK AUTO" target="_blank" rel="noopener">💬</a>
+</div>
+
+<!-- WA FLOAT -->
+<div class="wa-float">
+  <span class="wa-float-label">WhatsApp suivi</span>
+  <a href="https://wa.me/22893709992" class="wa-float-btn" title="WhatsApp SPARK AUTO" target="_blank" rel="noopener">💬</a>
+</div>
+
+<script>
+document.getElementById('nav-burger').onclick=()=>document.getElementById('nav-links').classList.toggle('open');
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}}));
+</script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6a29e1225bdfa41c2ccf5fd0/1jqppes4m';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+<
+<script src="spark-core.js"></script>
+</body>
+</html>

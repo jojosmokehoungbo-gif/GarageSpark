@@ -5,7 +5,7 @@ window.SPARK_CONFIG = Object.assign({ url: 'https://tfshdytrbuclgxtxkjqb.supabas
 (function () {
   const C = SPARK_CONFIG, R = !!(C.url && C.key);
   const L = k => JSON.parse(localStorage.getItem(k) || '[]'), S = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-  const K = { requests: 'sp_req', reviews: 'sp_rev' };
+  const K = { requests: 'sp_req', reviews: 'sp_rev', parts: 'sp_parts' };
   async function api(m, p, b, t, x) {
     const r = await fetch(C.url + p, { method: m, body: b ? JSON.stringify(b) : undefined,
       headers: Object.assign({ apikey: C.key, Authorization: 'Bearer ' + (t || C.key), 'Content-Type': 'application/json' }, x) });
@@ -40,6 +40,12 @@ window.SPARK_CONFIG = Object.assign({ url: 'https://tfshdytrbuclgxtxkjqb.supabas
       const r = await api('POST', '/auth/v1/token?grant_type=password', { email: e, password: p });
       return r && r.access_token;
     },
+    async rpc(f, a, t) { return R ? api('POST', '/rest/v1/rpc/' + f, a || {}, t) : null; },
+    async parts() { return R ? api('GET', '/rest/v1/parts?select=*&available=eq.true&order=name') : L(K.parts).filter(x => x.available !== false); },
+    async add(tb, d, t) {
+      if (R) return api('POST', '/rest/v1/' + tb, d, t, MIN);
+      S(K[tb], [{ ...d, id: Date.now(), created_at: new Date().toISOString() }, ...L(K[tb])]);
+    },
     async list(tb, t) { return R ? api('GET', `/rest/v1/${tb}?select=*&order=created_at.desc`, 0, t) : L(K[tb]); },
     async patch(tb, id, p, t) {
       if (R) return api('PATCH', `/rest/v1/${tb}?id=eq.${id}`, p, t, MIN);
@@ -53,14 +59,33 @@ window.SPARK_CONFIG = Object.assign({ url: 'https://tfshdytrbuclgxtxkjqb.supabas
   window.SPARK_STATUS = [['nouveau', 'Demande reçue'], ['diagnostic', 'Diagnostic en cours'], ['devis', 'Devis envoyé'],
     ['en cours', 'Réparation en cours'], ['prêt', 'Prêt à récupérer'], ['terminé', 'Terminé']];
 
+  /* Langue : traduction automatique Google (FR / EN / PT) */
+  const nst = document.querySelector('.nav-status');
+  if (nst) {
+    const cur = (document.cookie.match(/googtrans=\/fr\/(\w+)/) || [])[1] || 'fr';
+    const sel = document.createElement('select');
+    sel.innerHTML = '<option value="fr">FR</option><option value="en">EN</option><option value="pt">PT</option>';
+    sel.value = cur; sel.className = 'notranslate'; sel.setAttribute('translate', 'no');
+    sel.style.cssText = 'background:transparent;color:var(--yellow);border:1px solid var(--yellow-dim,#8a7000);padding:6px;font-size:12px;margin-right:.5rem';
+    sel.onchange = () => { document.cookie = 'googtrans=/fr/' + sel.value + '; path=/'; location.reload(); };
+    nst.prepend(sel);
+    if (cur !== 'fr') {
+      const g = document.createElement('div'); g.id = 'gt'; g.style.display = 'none'; document.body.appendChild(g);
+      const st = document.createElement('style'); st.textContent = '.skiptranslate iframe,.goog-te-banner-frame{display:none!important}body{top:0!important}'; document.head.appendChild(st);
+      window.gtInit = () => new google.translate.TranslateElement({ pageLanguage: 'fr', autoDisplay: false }, 'gt');
+      const s = document.createElement('script'); s.src = 'https://translate.google.com/translate_a/element.js?cb=gtInit'; document.head.appendChild(s);
+    }
+  }
   if (!document.getElementById('booking-form')) return; /* la suite ne concerne que la page publique */
   const $ = i => document.getElementById(i), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  $('f-desc').parentElement.insertAdjacentHTML('beforebegin', '<div class="form-field"><label class="form-label">Code de parrainage (facultatif)</label><input type="text" id="f-ref" class="form-input" placeholder="SP-XXXXXX" style="text-transform:uppercase"></div>');
+  const rp = new URLSearchParams(location.search).get('ref'); if (rp) $('f-ref').value = rp.toUpperCase();
   /* 1. Réservation enregistrée + code de suivi */
   window.submitBooking = async function () {
     const v = i => $(i).value.trim();
     const d = { name: v('f-name'), phone: v('f-phone'), type: v('f-type'), brand: v('f-brand'), model: v('f-model'),
-      year: v('f-year') || null, date: v('f-date') || null, descr: v('f-desc'),
+      year: v('f-year') || null, date: v('f-date') || null, descr: v('f-desc'), referrer: v('f-ref') || null,
       workshop: (document.querySelector('input[name="workshop"]:checked') || {}).value || '' };
     if (!d.name || !d.phone || !d.type || !d.descr) { alert('Veuillez remplir les champs obligatoires (*)'); return; }
     let c;
@@ -70,7 +95,7 @@ window.SPARK_CONFIG = Object.assign({ url: 'https://tfshdytrbuclgxtxkjqb.supabas
     const msg = `NOUVELLE DEMANDE — SPARK AUTO\nCode : ${c}\nNom : ${d.name}\nTél : ${d.phone}\nType : ${d.type}\nVéhicule : ${d.brand} ${d.model} ${d.year || ''}\nAtelier : ${d.workshop}\nDescription : ${d.descr}`;
     $('wa-link').href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
     ok.querySelector('.form-success-text').insertAdjacentHTML('afterbegin',
-      `<strong style="display:block;font-family:var(--mono);font-size:22px;color:var(--yellow);margin-bottom:.8rem">${c}</strong>Gardez ce code pour suivre votre véhicule en ligne.<br><br>`);
+      `<strong style="display:block;font-family:var(--mono);font-size:22px;color:var(--yellow);margin-bottom:.8rem">${c}</strong>Gardez ce code pour suivre votre véhicule en ligne. C&rsquo;est aussi votre code de parrainage : un ami qui le saisit à sa réservation peut vous faire gagner une récompense du garage.<br><br>`);
   };
 
   /* 2. Suivi de véhicule */
@@ -93,7 +118,7 @@ window.SPARK_CONFIG = Object.assign({ url: 'https://tfshdytrbuclgxtxkjqb.supabas
   <p class="s">Entrez le code reçu après votre réservation.</p>
   <div class="row"><input id="sv-code" class="form-input" placeholder="SP-XXXXXX" maxlength="12"><button id="sv-go">Voir l'avancement</button></div>
   <div id="sv-res"></div>`;
-  const loc = $('locations'); loc.parentNode.insertBefore(sec, loc);
+  const loc = $('rating'); loc.parentNode.insertBefore(sec, loc);
   async function showTrack() {
     const out = $('sv-res'), c = $('sv-code').value;
     if (!c.trim()) return;
@@ -105,8 +130,6 @@ window.SPARK_CONFIG = Object.assign({ url: 'https://tfshdytrbuclgxtxkjqb.supabas
       SPARK_STATUS.map((s, i) => `<div class="sv-step ${i < cur ? 'done' : i === cur ? 'now' : ''}"><i></i>${s[1]}</div>`).join('');
   }
   $('sv-go').onclick = showTrack; $('sv-code').onkeydown = e => { if (e.key === 'Enter') showTrack(); };
-  const nav = document.querySelector('nav a[href="#booking"]');
-  if (nav) nav.insertAdjacentHTML('beforebegin', '<a href="#suivi">Suivi</a>');
 
   /* 3. Vrais avis (remplace les avis simulés) */
   async function drawReviews() {
