@@ -29,13 +29,15 @@ a{color:var(--y)}h2{margin:1.4rem 0 .6rem;font-size:22px}
 const C=SPARK_CONFIG,$=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>(+n||0).toLocaleString('fr-FR')+' FCFA',day=d=>new Date(d).toLocaleDateString('fr-FR');
 const wa=(p,t)=>{p=String(p||'').replace(/\D/g,'');if(p.length==8)p='228'+p;return`https://wa.me/${p}?text=${encodeURIComponent(t)}`};
-let T,reqs=[],revs=[],tab='demandes',q='';
-const TABS={demandes:'Demandes',stats:'Statistiques',clients:'Clients & véhicules',rappels:'Rappels d\'entretien',avis:'Avis',export:'Sauvegarde'};
+let T,reqs=[],revs=[],parts=[],staff=[],ROLE='gerant',tab='demandes',q='';
+const TABS={demandes:'Demandes',stats:'Statistiques',clients:'Clients & véhicules',rappels:'Rappels d\'entretien',avis:'Avis',catalogue:'Catalogue pièces',parrainage:'Parrainage',personnel:'Personnel',export:'Sauvegarde'};
 $('mode').textContent=SparkDB.remote?'':'Mode démo : données stockées dans ce navigateur (PIN par défaut 1234).';
 $('go').onclick=async()=>{try{T=await SparkDB.login($('em').value,$('pw').value)}catch(e){T=null}
- if(!T){alert('Identifiants incorrects');return}$('login').hidden=true;$('app').hidden=false;load()};
+ if(!T){alert('Identifiants incorrects');return}try{ROLE=SparkDB.remote?await SparkDB.rpc('my_role',{},T):'gerant'}catch(e){ROLE=null}
+ if(!ROLE){alert("Ce compte n'a pas accès à l'administration.");return}$('login').hidden=true;$('app').hidden=false;load()};
 async function load(){[reqs,revs]=await Promise.all([SparkDB.list('requests',T),SparkDB.list('reviews',T)]);
- $('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';load()">${v}</button>`).join('');
+ if(ROLE=='gerant'){parts=await SparkDB.list('parts',T);if(tab=='personnel')staff=SparkDB.remote?await SparkDB.rpc('list_staff',{},T):[]}
+ $('tabs').innerHTML=Object.entries(ROLE=='gerant'?TABS:{demandes:TABS.demandes}).map(([k,v])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';load()">${v}</button>`).join('');
  $('view').innerHTML=VIEW[tab]()}
 const ST=SPARK_STATUS;
 async function setReq(id,p){await SparkDB.patch('requests',id,p,T);const r=reqs.find(x=>x.id==id);Object.assign(r,p)}
@@ -48,10 +50,10 @@ function row(r){const s=ST.find(x=>x[0]==r.status)||ST[0];
  return`<tr><td><b>${esc(r.code)}</b><br><span class="mut">${day(r.created_at)}</span></td><td>${esc(r.name)}<br><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></td>
  <td>${esc(r.type)}<br><span class="mut">${esc(r.brand)} ${esc(r.model)} ${esc(r.year||'')} — ${esc(r.workshop)}</span><br><span class="mut">${esc(r.descr)}</span></td>
  <td><select onchange="setReq('${r.id}',{status:this.value})">${ST.map(x=>`<option value="${x[0]}" ${x[0]==r.status?'selected':''}>${x[1]}</option>`).join('')}</select></td>
- <td><input type="number" style="width:110px" value="${r.amount||0}" onchange="setReq('${r.id}',{amount:+this.value})"></td>
- <td><button class="b" onclick="doc('${r.id}','devis')">Devis</button> <button class="b" onclick="doc('${r.id}','facture')">Facture</button>
+ <td><input type="number" style="width:110px" value="${r.amount||0}" ${ROLE=='gerant'?'':'disabled'} onchange="setReq('${r.id}',{amount:+this.value})"></td>
+ <td>${ROLE=='gerant'?`<button class="b" onclick="doc('${r.id}','devis')">Devis</button> <button class="b" onclick="doc('${r.id}','facture')">Facture</button>`:''}
  <a class="b" style="display:inline-block;text-decoration:none" target="_blank" href="${wa(r.phone,`Bonjour ${r.name}, SPARK AUTO : votre véhicule ${r.brand||''} ${r.model||''} (${r.code}) — statut : ${s[1]}. Suivi : ${location.origin}${location.pathname.replace('admin.html','')}#suivi`)}">WhatsApp</a>
- <button class="b" onclick="if(confirm('Supprimer cette demande ?'))SparkDB.del('requests','${r.id}',T).then(load)">✕</button></td></tr>`}
+ ${ROLE=='gerant'?`<button class="b" onclick="if(confirm('Supprimer cette demande ?'))SparkDB.del('requests','${r.id}',T).then(load)">✕</button>`:''}</td></tr>`}
 const grp=(a,f,v)=>a.reduce((m,x)=>(m[f(x)]=(m[f(x)]||0)+v(x),m),{});
 const tbl=(m,h)=>`<div class="sc"><table><tr><th>${h}</th><th>Demandes</th><th>Chiffre d'affaires</th></tr>${Object.entries(m).sort((a,b)=>b[1][1]-a[1][1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v[0]}</td><td>${fmt(v[1])}</td></tr>`).join('')}</table></div>`;
 const agg=f=>{const m={};reqs.forEach(r=>{const k=f(r)||'—';m[k]=m[k]||[0,0];m[k][0]++;if(r.status=='terminé')m[k][1]+=+r.amount||0});return m};
@@ -71,6 +73,18 @@ const VIEW={
  avis(){return`<div class="sc"><table>${revs.map(v=>`<tr><td>${'★'.repeat(v.stars)}</td><td><b>${esc(v.name)}</b><br>${esc(v.comment)}<br><span class="mut">${day(v.created_at)}</span></td><td>${v.approved?'Publié':'En attente'}</td>
   <td><button class="b p" onclick="SparkDB.patch('reviews','${v.id}',{approved:${!v.approved}},T).then(load)">${v.approved?'Retirer':'Publier'}</button> <button class="b" onclick="SparkDB.del('reviews','${v.id}',T).then(load)">✕</button></td></tr>`).join('')||'<tr><td class="mut">Aucun avis reçu.</td></tr>'}</table></div>`},
  export(){return`<p>Téléchargez vos données régulièrement.</p><button class="b p" onclick="dl('csv')">Exporter les demandes (Excel / CSV)</button> <button class="b" onclick="dl('json')">Sauvegarde complète (JSON)</button>`}};
+VIEW.catalogue=()=>`<h2>Ajouter une pièce</h2><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem"><input id="p-name" placeholder="Nom de la pièce *"><input id="p-cat" placeholder="Catégorie"><input id="p-brand" placeholder="Marque (ex : Toyota)"><input id="p-model" placeholder="Modèle (ex : Corolla)"><input id="p-years" placeholder="Années (ex : 2010-2018)"><input id="p-price" type="number" placeholder="Prix FCFA (facultatif)"><input id="p-desc" placeholder="Description"><button class="b p" onclick="addPart()">Ajouter</button></div>
+ <div class="sc"><table><tr><th>Pièce</th><th>Véhicule</th><th>Prix</th><th>Visible</th><th></th></tr>${parts.map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="mut">${esc(p.category)}</span></td><td>${esc(p.brand)} ${esc(p.model)}<br><span class="mut">${esc(p.years)}</span></td><td>${p.price?fmt(p.price):'sur demande'}</td><td><input type="checkbox" ${p.available?'checked':''} onchange="SparkDB.patch('parts','${p.id}',{available:this.checked},T)"></td><td><button class="b" onclick="if(confirm('Supprimer cette pièce ?'))SparkDB.del('parts','${p.id}',T).then(load)">✕</button></td></tr>`).join('')||'<tr><td colspan=5 class="mut">Aucune pièce pour le moment.</td></tr>'}</table></div>`;
+async function addPart(){const v=i=>$(i).value.trim();if(!v('p-name')){alert('Le nom est obligatoire');return}
+ await SparkDB.add('parts',{name:v('p-name'),category:v('p-cat'),brand:v('p-brand'),model:v('p-model'),years:v('p-years'),price:+v('p-price')||null,descr:v('p-desc'),available:true},T);load()}
+VIEW.parrainage=()=>{const by={};reqs.filter(r=>r.referrer).forEach(r=>(by[r.referrer]=by[r.referrer]||[]).push(r));
+ return`<p class="mut">Le code de parrainage d'un client est son code de suivi (SP-…). La récompense (remise, service offert…) est à définir par le garage.</p><div class="sc"><table><tr><th>Parrain</th><th>Code</th><th>Filleuls</th></tr>${Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([c,a])=>{const p=reqs.find(r=>r.code==c)||{};return`<tr><td>${esc(p.name)}<br><span class="mut">${esc(p.phone)}</span></td><td>${esc(c)}</td><td>${a.length} — ${a.map(r=>esc(r.name)).join(', ')}</td></tr>`}).join('')||'<tr><td colspan=3 class="mut">Aucun parrainage pour le moment.</td></tr>'}</table></div>`};
+VIEW.personnel=()=>!SparkDB.remote?'<p class="mut">Disponible une fois la base de données branchée.</p>':`<p class="mut">1) Créez le compte dans Supabase (Authentication &gt; Users). 2) Ajoutez-le ici avec son rôle. Gérant : accès complet. Mécanicien : voit les demandes et change seulement le statut.</p>
+ <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0"><input id="s-email" placeholder="E-mail du compte"><input id="s-name" placeholder="Nom"><select id="s-role"><option value="mecanicien">Mécanicien</option><option value="gerant">Gérant</option></select><button class="b p" onclick="addStaff()">Ajouter</button></div>
+ <div class="sc"><table>${(staff||[]).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.email)}</td><td>${esc(s.role)}</td><td><button class="b" onclick="rmStaff('${s.user_id}')">Retirer</button></td></tr>`).join('')}</table></div>`;
+const errm=e=>{try{return JSON.parse(e.message).message}catch(x){return e.message}};
+async function addStaff(){try{await SparkDB.rpc('add_staff',{p_email:$('s-email').value,p_role:$('s-role').value,p_name:$('s-name').value||null},T);load()}catch(e){alert(errm(e))}}
+async function rmStaff(id){if(confirm('Retirer cet accès ?'))try{await SparkDB.rpc('remove_staff',{p_user:id},T);load()}catch(e){alert(errm(e))}}
 function dl(t){const cols=['code','created_at','name','phone','type','brand','model','year','workshop','status','amount','descr'];
  const body=t=='csv'?'\ufeff'+[cols.join(';')].concat(reqs.map(r=>cols.map(c=>`"${String(r[c]??'').replace(/"/g,'""')}"`).join(';'))).join('\n'):JSON.stringify({requests:reqs,reviews:revs},null,1);
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body]));a.download='spark-auto-'+new Date().toISOString().slice(0,10)+'.'+t;a.click()}
