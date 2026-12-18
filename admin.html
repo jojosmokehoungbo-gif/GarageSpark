@@ -24,7 +24,7 @@ a{color:var(--y)}h2{margin:1.4rem 0 .6rem;font-size:22px}
 <div id="app" hidden>
 <header><h1>SPARK AUTO — Administration</h1><button class="b" onclick="location.reload()">Déconnexion</button></header>
 <nav id="tabs"></nav><main id="view"></main></div>
-<script src="spark-core.js"></script>
+<script src="spark-core.js?v=4"></script>
 <script>
 const C=SPARK_CONFIG,$=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>(+n||0).toLocaleString('fr-FR')+' FCFA',day=d=>new Date(d).toLocaleDateString('fr-FR');

@@ -2,11 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="assets/img-cbd24249.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spark Academy — Formation automobile | SPARK AUTO Lomé</title>
-<link rel="icon" type="image/jpeg" href="assets/img-96da6a4f.jpg">
-  <link rel="shortcut icon" type="image/jpeg" href="assets/img-96da6a4f.jpg">
-  <link rel="apple-touch-icon" href="assets/img-96da6a4f.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;500;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -25,6 +23,9 @@
   .nav-logo .label { font-family:var(--mono); font-size:9px; color:var(--yellow); letter-spacing:0.2em; text-transform:uppercase; }
   .nav-logo .wordmark { font-family:var(--cond); font-size:22px; font-weight:900; letter-spacing:0.05em; color:var(--white); }
   .nav-logo .wordmark span { color:var(--yellow); }
+  .nav-logo-img { height:44px; width:auto; max-width:200px; object-fit:contain; display:block; }
+  @media (max-width:900px) { .nav-logo-img { height:40px; max-width:170px; } }
+  @media (max-width:520px) { .nav-logo-img { height:34px; max-width:140px; } }
   .nav-status { display:flex; align-items:center; gap:1.5rem; }
   .status-dot { display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:10px; color:var(--white-dim); letter-spacing:0.1em; }
   .status-dot::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--yellow); animation:pulse 2s infinite; }
@@ -275,7 +276,7 @@
     nav { padding:0 1rem; }
     .nav-links { display:none; }
     .sys-divider { padding:1.5rem; }
-    .expertise-section, #flow, #academy, #pricing, #booking, #locations, #rating, #carrosserie, #peinture, #clim, #programmation { padding:3rem 1.5rem; }
+    .expertise-section, #flow, #academy, #pricing, #booking, #locations, #rating { padding:3rem 1.5rem; }
     .form-row { grid-template-columns:1fr; }
   }
   @media (max-width:520px) {
@@ -286,26 +287,404 @@
     .panel-stats { grid-template-columns:1fr 1fr; }
     footer { flex-direction:column; align-items:flex-start; }
   }
+
+  /* TEAM HERO RESPONSIVE */
+  @media (max-width:900px) {
+    #team-hero > div:first-child { height: clamp(220px, 55vw, 380px) !important; }
+  }
+  @media (max-width:520px) {
+    #team-hero > div:first-child { height: clamp(200px, 65vw, 300px) !important; }
+    #team-hero img { object-position: center 25% !important; }
+  }
+
+  /* ═══════════════════════════════════════════════
+     HAMBURGER NAV & MOBILE MENU
+  ═══════════════════════════════════════════════ */
+
+  /* Desktop: show nav links, hide hamburger */
+  .hamburger { display:none; }
+
+  .nav-links {
+    display:flex;
+    gap:1.4rem;
+    list-style:none;
+    align-items:center;
+  }
+  .nav-links a {
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--white-dim);
+    text-decoration:none;
+    position:relative;
+    padding-bottom:2px;
+    transition:color 0.2s;
+  }
+  .nav-links a::after {
+    content:'';
+    position:absolute;
+    bottom:0; left:0; right:100%;
+    height:1px;
+    background:var(--yellow);
+    transition:right 0.25s;
+  }
+  .nav-links a:hover { color:var(--yellow); }
+  .nav-links a:hover::after { right:0; }
+
+  /* Mobile menu — hidden by default */
+  .mobile-menu {
+    position:fixed;
+    top:56px; left:0; right:0;
+    background:rgba(10,10,8,0.98);
+    backdrop-filter:blur(16px);
+    border-bottom:2px solid var(--yellow);
+    z-index:999;
+    transform:translateY(-110%);
+    opacity:0;
+    transition:transform 0.32s cubic-bezier(0.4,0,0.2,1), opacity 0.28s ease;
+    pointer-events:none;
+  }
+  .mobile-menu.is-open {
+    transform:translateY(0);
+    opacity:1;
+    pointer-events:auto;
+  }
+  .mobile-menu-list {
+    list-style:none;
+    padding:0.75rem 0;
+    margin:0;
+  }
+  .mobile-link {
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    padding:1rem 2rem;
+    text-decoration:none;
+    color:var(--white-dim);
+    font-family:var(--cond);
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    border-bottom:1px solid rgba(245,196,0,0.06);
+    transition:background 0.18s, color 0.18s;
+  }
+  .mobile-link:hover {
+    background:rgba(245,196,0,0.07);
+    color:var(--yellow);
+  }
+  .mm-icon { font-size:16px; color:var(--yellow); min-width:22px; }
+  .mm-label { flex:1; }
+  .mm-arrow { font-size:14px; color:rgba(245,196,0,0.4); transition:transform 0.2s; }
+  .mobile-link:hover .mm-arrow { transform:translateX(4px); color:var(--yellow); }
+
+  .mm-footer {
+    padding:1rem 2rem 1.5rem;
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+    border-top:1px solid rgba(245,196,0,0.1);
+  }
+  .mm-cta-call {
+    flex:1;
+    min-width:160px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:10px 16px;
+    border:1px solid rgba(245,196,0,0.3);
+    color:var(--yellow);
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.12em;
+    text-decoration:none;
+    text-transform:uppercase;
+    transition:background 0.2s;
+  }
+  .mm-cta-call:hover { background:rgba(245,196,0,0.08); }
+  .mm-cta-rdv {
+    flex:2;
+    min-width:200px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    background:var(--yellow);
+    color:var(--black);
+    font-family:var(--cond);
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:12px 20px;
+    clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+    transition:background 0.2s;
+  }
+  .mm-cta-rdv:hover { background:#FFD600; }
+
+  /* Hamburger button styling */
+  .hamburger {
+    background:none;
+    border:1px solid rgba(245,196,0,0.3);
+    cursor:pointer;
+    padding:8px 10px;
+    display:none;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:5px;
+    align-items:center;
+    width:40px;
+    height:36px;
+    transition:border-color 0.2s;
+  }
+  .hamburger:hover { border-color:var(--yellow); }
+  .ham-line {
+    display:block;
+    width:18px;
+    height:2px;
+    background:var(--white-dim);
+    border-radius:1px;
+    transition:transform 0.28s cubic-bezier(0.4,0,0.2,1), opacity 0.2s, background 0.2s;
+    transform-origin:center;
+  }
+  .hamburger.is-active .ham-line:nth-child(1) { transform:translateY(7px) rotate(45deg); background:var(--yellow); }
+  .hamburger.is-active .ham-line:nth-child(2) { opacity:0; transform:scaleX(0); }
+  .hamburger.is-active .ham-line:nth-child(3) { transform:translateY(-7px) rotate(-45deg); background:var(--yellow); }
+
+/* ═══════════════════════════════════════════════
+     GALLERY GRID — PREMIUM AUTOMOTIVE
+  ═══════════════════════════════════════════════ */
+  .gallery-grid {
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:10px;
+    margin-top:2.5rem;
+  }
+
+  /* Last item (16th) spans full width for a balanced final row */
+  .gal-item:last-child {
+    grid-column:1 / -1;
+  }
+  .gal-item:last-child .gal-img-wrap {
+    aspect-ratio:21/7;
+  }
+
+  .gal-item {
+    cursor:pointer;
+    overflow:hidden;
+    border:1px solid rgba(245,196,0,0.08);
+    transition:border-color 0.25s;
+  }
+  .gal-item:hover {
+    border-color:rgba(245,196,0,0.45);
+  }
+  .gal-img-wrap {
+    position:relative;
+    width:100%;
+    aspect-ratio:4/3;
+    overflow:hidden;
+    background:var(--black-2);
+  }
+  .gal-img-wrap img {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform 0.45s cubic-bezier(0.25,0.46,0.45,0.94);
+    will-change:transform;
+  }
+  .gal-item:hover .gal-img-wrap img {
+    transform:scale(1.06);
+  }
+
+  /* Hover overlay */
+  .gal-overlay {
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+      to top,
+      rgba(10,10,8,0.80) 0%,
+      rgba(10,10,8,0.20) 50%,
+      transparent 100%
+    );
+    opacity:0;
+    transition:opacity 0.3s ease;
+    display:flex;
+    align-items:flex-end;
+    padding:16px;
+  }
+  .gal-item:hover .gal-overlay {
+    opacity:1;
+  }
+  .gal-overlay-inner {
+    transform:translateY(8px);
+    transition:transform 0.3s ease;
+  }
+  .gal-item:hover .gal-overlay-inner {
+    transform:translateY(0);
+  }
+  .gal-cat {
+    font-family:var(--mono);
+    font-size:8px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--yellow);
+    margin-bottom:3px;
+  }
+  .gal-desc {
+    font-family:var(--cond);
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--white);
+    line-height:1.2;
+  }
+
+  /* ── Lightbox ──────────────────────────────── */
+  .lightbox {
+    position:fixed;
+    inset:0;
+    z-index:9000;
+    background:rgba(5,5,4,0.96);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.25s ease;
+  }
+  .lightbox.lb-open {
+    opacity:1;
+    pointer-events:auto;
+  }
+  .lb-img-wrap {
+    position:relative;
+    max-width:90vw;
+    max-height:88vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .lb-img-wrap img {
+    max-width:90vw;
+    max-height:82vh;
+    object-fit:contain;
+    display:block;
+    border:1px solid rgba(245,196,0,0.2);
+    transition:opacity 0.2s;
+  }
+  .lb-close {
+    position:absolute;
+    top:16px; right:16px;
+    background:rgba(10,10,8,0.8);
+    border:1px solid rgba(245,196,0,0.3);
+    color:var(--yellow);
+    font-family:var(--mono);
+    font-size:14px;
+    width:38px; height:38px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background 0.2s;
+    z-index:9001;
+  }
+  .lb-close:hover { background:rgba(245,196,0,0.15); }
+  .lb-prev, .lb-next {
+    position:absolute;
+    top:50%; transform:translateY(-50%);
+    background:rgba(10,10,8,0.7);
+    border:1px solid rgba(245,196,0,0.25);
+    color:var(--white-dim);
+    font-family:var(--cond);
+    font-size:20px; font-weight:700;
+    width:44px; height:56px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:all 0.2s;
+    z-index:9001;
+  }
+  .lb-prev { left:-60px; }
+  .lb-next { right:-60px; }
+  .lb-prev:hover, .lb-next:hover {
+    background:rgba(245,196,0,0.15);
+    color:var(--yellow);
+    border-color:var(--yellow);
+  }
+  .lb-counter {
+    position:absolute;
+    bottom:-32px; left:50%;
+    transform:translateX(-50%);
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:0.2em;
+    color:rgba(240,237,228,0.4);
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+
+  /* ── Gallery responsive ────────────────────── */
+  @media (max-width:900px) {
+    .gallery-grid {
+      grid-template-columns:repeat(2, 1fr);
+      gap:8px;
+    }
+    .gal-item:last-child .gal-img-wrap { aspect-ratio:16/7; }
+    .lb-prev { left:-10px; }
+    .lb-next { right:-10px; }
+  }
+  @media (max-width:520px) {
+    .gallery-grid {
+      grid-template-columns:1fr;
+      gap:6px;
+    }
+    .gal-item:last-child .gal-img-wrap { aspect-ratio:16/8; }
+    .gal-overlay { opacity:1; }
+    .gal-overlay-inner { transform:translateY(0); }
+    .lb-prev, .lb-next { display:none; }
+  }
+
+  /* ═══════════════════════════════════════════════
+     RESPONSIVE — HAMBURGER BREAKPOINTS
+  ═══════════════════════════════════════════════ */
+  @media (max-width:900px) {
+    .nav-links { display:none !important; }
+    .hamburger { display:flex !important; }
+    #gallery { padding:3rem 1.5rem !important; }
+  }
+  @media (max-width:520px) {
+    .gallery-grid { grid-template-columns:1fr; }
+    .gallery-placeholder--wide { grid-column:span 1; aspect-ratio:4/3; }
+    .mm-footer { flex-direction:column; }
+    .mm-cta-call, .mm-cta-rdv { min-width:unset; width:100%; }
+  }
 </style>
-<style>
-.nav-burger{display:none;background:none;border:1px solid var(--yellow-dim,#8a7000);color:var(--yellow);font-size:20px;width:40px;height:36px;cursor:pointer;margin-left:.6rem}
-@media(max-width:900px){.nav-burger{display:block}
-nav{flex-wrap:wrap}
-.nav-links.open{display:flex!important;flex-direction:column;gap:0;position:absolute;top:56px;left:0;right:0;background:var(--black-2,#111110);border-bottom:1px solid var(--yellow-dim,#8a7000);z-index:200}
-.nav-links.open li a{display:block;padding:14px 1.4rem;font-size:12px;border-top:1px solid var(--white-ghost,rgba(240,237,228,.08))}}
-.nav-links a.cur{color:var(--yellow)}
-.hub{padding:4rem 2rem;background:var(--black-2);display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;max-width:1100px;margin:auto}
-.hub a{display:block;padding:1.6rem;border:1px solid var(--white-ghost,rgba(240,237,228,.1));background:var(--black-3,#1a1a17);text-decoration:none;color:var(--white)}
-.hub a:hover{border-color:var(--yellow)}.hub b{display:block;font-family:var(--cond);font-size:22px;color:var(--yellow);margin-bottom:.4rem}
-.hub span{font-family:var(--body);color:var(--white-dim);font-size:14px}
-</style></head>
+<style>.hub{padding:3rem 1.4rem;background:var(--black-2);display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;max-width:1100px;margin:auto}.hub a{display:block;padding:1.4rem;border:1px solid var(--white-ghost,rgba(240,237,228,.1));background:var(--black-3,#1a1a17);text-decoration:none;color:var(--white)}.hub a:hover{border-color:var(--yellow)}.hub b{display:block;font-family:var(--cond);font-size:22px;color:var(--yellow);margin-bottom:.4rem}.hub span{font-family:var(--body);color:var(--white-dim);font-size:14px}</style></head>
 <body>
-<nav>
-<a href="index.html" class="nav-logo" style="text-decoration:none;display:flex;align-items:center;"><img src="assets/img-96da6a4f.jpg" alt="Garage SPARK AUTO" style="height:38px;width:auto;object-fit:contain;display:block;"></a>
-<ul class="nav-links" id="nav-links"><li><a href="index.html">Accueil</a></li><li><a href="services.html">Services</a></li><li><a href="catalogue.html">Pièces</a></li><li><a href="academy.html" class="cur">Formation</a></li><li><a href="reservation.html#booking">Réservation</a></li><li><a href="reservation.html#suivi">Suivi</a></li></ul>
-<div class="nav-status"><span class="status-dot">SYSTÈME ACTIF</span><a href="reservation.html#booking" class="nav-cta">▶ PRENDRE RDV</a><button class="nav-burger" id="nav-burger" aria-label="Menu">☰</button></div>
+<nav id="main-nav">
+<a href="index.html" class="nav-logo" style="text-decoration:none;display:flex;align-items:center;"><img src="assets/img-649e1ee7.png" alt="Garage SPARK AUTO" class="nav-logo-img"></a>
+<ul class="nav-links" id="nav-desktop-links"><li><a href="services.html">Services</a></li><li><a href="catalogue.html">Pièces</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="academy.html">Formation</a></li><li><a href="reservation.html#suivi">Suivi</a></li><li><a href="index.html#locations">Localisation</a></li></ul>
+<div class="nav-status"><span class="status-dot">SYSTÈME ACTIF</span><a href="reservation.html#booking" class="nav-cta">▶ PRENDRE RDV</a><button class="hamburger" id="hamburger-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span class="ham-line"></span><span class="ham-line"></span><span class="ham-line"></span></button></div>
 </nav>
+<div class="mobile-menu" id="mobile-menu" role="navigation" aria-hidden="true"><ul class="mobile-menu-list"><li><a href="services.html" class="mobile-link"><span class="mm-icon">⚙</span><span class="mm-label">Services</span><span class="mm-arrow">→</span></a></li><li><a href="catalogue.html" class="mobile-link"><span class="mm-icon">🔩</span><span class="mm-label">Pièces de rechange</span><span class="mm-arrow">→</span></a></li><li><a href="galerie.html" class="mobile-link"><span class="mm-icon">◈</span><span class="mm-label">Galerie</span><span class="mm-arrow">→</span></a></li><li><a href="academy.html" class="mobile-link"><span class="mm-icon">🎓</span><span class="mm-label">Formation</span><span class="mm-arrow">→</span></a></li><li><a href="reservation.html#booking" class="mobile-link"><span class="mm-icon">✉</span><span class="mm-label">Contact / Réservation</span><span class="mm-arrow">→</span></a></li><li><a href="reservation.html#suivi" class="mobile-link"><span class="mm-icon">🔎</span><span class="mm-label">Suivi du véhicule</span><span class="mm-arrow">→</span></a></li><li><a href="index.html#locations" class="mobile-link"><span class="mm-icon">📍</span><span class="mm-label">Localisation</span><span class="mm-arrow">→</span></a></li></ul><div class="mm-footer"><a href="tel:+22893709992" class="mm-cta-call">📞 +228 93 70 99 92</a><a href="reservation.html#booking" class="mm-cta-rdv">▶ RÉSERVER UN DIAGNOSTIC</a></div></div>
 <div style="height:56px"></div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- ACADEMY -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sys-divider">
+  <span class="sys-divider-code">SYS.07</span>
+  <div class="sys-divider-line"></div>
+  <span class="sys-divider-title">Académie de Formation</span>
+  <div class="sys-divider-line" style="background:linear-gradient(to left,rgba(245,196,0,0.3),transparent)"></div>
+  <span class="sys-divider-code">SPARK ACADEMY</span>
+</div>
+
 <section id="academy" class="expertise-section">
   <div class="section-header">
     <div class="section-index">07</div>
@@ -434,29 +813,11 @@ nav{flex-wrap:wrap}
   <div style="margin-top:1.5rem;font-family:var(--mono);font-size:9px;color:var(--white-dim);letter-spacing:0.1em;text-align:center;">
     // TOUS LES TARIFS SONT EXPRIMÉS EN EUROS (€) — PAIEMENT ÉCHELONNABLE SUR DEMANDE //
   </div>
-</section>
-
-<!-- BOOKING -->
-<div class="sys-divider">
-  <span class="sys-divider-code">SYS.09</span>
-  <div class="sys-divider-line"></div>
-  <span class="sys-divider-title">Réservation & Diagnostic</span>
-  <div class="sys-divider-line" style="background:linear-gradient(to left,rgba(245,196,0,0.3),transparent)"></div>
-  <span class="sys-divider-code">FORMULAIRE</span>
-</div>
-
-<footer>
+</section><footer>
   <div class="footer-brand">GARAGE <span>SP▲RK</span> AUTO</div>
   <div class="footer-copy">© 2026 SPARK AUTO — LOMÉ, TOGO<br>Ablogamé : +228 92 37 00 41 / +228 93 70 99 92 &nbsp;|&nbsp; Dévikinmé : +228 72 66 50 84<br>Tous droits réservés — Système v5.1</div>
   <div class="footer-status">SYSTÈME EN LIGNE</div>
 </footer>
-
-<!-- WA FLOAT -->
-<div class="wa-float">
-  <span class="wa-float-label">WhatsApp suivi</span>
-  <a href="https://wa.me/22893709992" class="wa-float-btn" title="WhatsApp SPARK AUTO" target="_blank" rel="noopener">💬</a>
-</div>
-
 <!-- WA FLOAT -->
 <div class="wa-float">
   <span class="wa-float-label">WhatsApp suivi</span>
@@ -464,8 +825,56 @@ nav{flex-wrap:wrap}
 </div>
 
 <script>
-document.getElementById('nav-burger').onclick=()=>document.getElementById('nav-links').classList.toggle('open');
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}}));
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+/* ── HAMBURGER MENU ─────────────────────────────── */
+(function(){
+  var btn   = document.getElementById('hamburger-btn');
+  var menu  = document.getElementById('mobile-menu');
+  var links = document.querySelectorAll('.mobile-link, .mm-cta-rdv, .mm-cta-call');
+
+  function openMenu(){
+    btn.classList.add('is-active');
+    menu.classList.add('is-open');
+    btn.setAttribute('aria-expanded','true');
+    menu.setAttribute('aria-hidden','false');
+    document.body.style.overflow = '';
+  }
+  function closeMenu(){
+    btn.classList.remove('is-active');
+    menu.classList.remove('is-open');
+    btn.setAttribute('aria-expanded','false');
+    menu.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+
+  btn.addEventListener('click', function(){
+    if(menu.classList.contains('is-open')) closeMenu(); else openMenu();
+  });
+
+  // Close on any menu link click
+  links.forEach(function(link){
+    link.addEventListener('click', closeMenu);
+  });
+
+  // Close on outside click
+  document.addEventListener('click', function(e){
+    if(!menu.contains(e.target) && !btn.contains(e.target)) closeMenu();
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeMenu();
+  });
+})();
+
+
 /* COURSE CLICK */
 document.querySelectorAll('.course-item').forEach(item=>{
   item.addEventListener('click',()=>{
@@ -488,7 +897,6 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
-<
-<script src="spark-core.js"></script>
+<script src="spark-core.js?v=4"></script>
 </body>
 </html>
