@@ -44,7 +44,20 @@ window.SPARK_CONFIG = Object.assign({ url: 'https://tfshdytrbuclgxtxkjqb.supabas
     async parts() { return R ? api('GET', '/rest/v1/parts?select=*&available=eq.true&order=name') : L(K.parts).filter(x => x.available !== false); },
     async add(tb, d, t) {
       if (R) return api('POST', '/rest/v1/' + tb, d, t, MIN);
-      S(K[tb], [{ ...d, id: Date.now(), created_at: new Date().toISOString() }, ...L(K[tb])]);
+      const a = (Array.isArray(d) ? d : [d]).map((x, i) => ({ ...x, id: Date.now() + i, created_at: new Date().toISOString() }));
+      S(K[tb], [...a, ...L(K[tb])]);
+    },
+    async pubSettings() {
+      if (R) { const r = await api('GET', '/rest/v1/settings?select=key,value&key=like.public:*'); return Object.fromEntries((r || []).map(x => [x.key.slice(7), x.value])); }
+      const o = JSON.parse(localStorage.getItem('sp_set') || '{}'); return Object.fromEntries(Object.entries(o).filter(e => e[0].startsWith('public:')).map(e => [e[0].slice(7), e[1]]));
+    },
+    async allSettings(t) {
+      if (R) { const r = await api('GET', '/rest/v1/settings?select=key,value', 0, t); return Object.fromEntries((r || []).map(x => [x.key, x.value])); }
+      return JSON.parse(localStorage.getItem('sp_set') || '{}');
+    },
+    async setSetting(k, v, t) {
+      if (R) return api('POST', '/rest/v1/settings?on_conflict=key', { key: k, value: v }, t, { Prefer: 'resolution=merge-duplicates,return=minimal' });
+      const o = JSON.parse(localStorage.getItem('sp_set') || '{}'); o[k] = v; localStorage.setItem('sp_set', JSON.stringify(o));
     },
     async list(tb, t) { return R ? api('GET', `/rest/v1/${tb}?select=*&order=created_at.desc`, 0, t) : L(K[tb]); },
     async patch(tb, id, p, t) {
@@ -99,8 +112,12 @@ window.SPARK_CONFIG = Object.assign({ url: 'https://tfshdytrbuclgxtxkjqb.supabas
     const ok = $('form-success'); ok.style.display = 'block';
     const msg = `NOUVELLE DEMANDE — SPARK AUTO\nCode : ${c}\nNom : ${d.name}\nTél : ${d.phone}\nType : ${d.type}\nVéhicule : ${d.brand} ${d.model} ${d.year || ''}\nAtelier : ${d.workshop}\nDescription : ${d.descr}`;
     $('wa-link').href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+    let rw = {}; try { rw = await SparkDB.pubSettings(); } catch (e) {}
+    const rwTxt = rw.referral_reward
+      ? `C&rsquo;est aussi votre code de parrainage : dès que ${esc(rw.referral_target || 1)} ami(s) le saisissent à leur réservation, vous recevez : ${esc(rw.referral_reward)}.`
+      : 'C&rsquo;est aussi votre code de parrainage : un ami qui le saisit à sa réservation peut vous faire gagner une récompense du garage.';
     ok.querySelector('.form-success-text').insertAdjacentHTML('afterbegin',
-      `<strong style="display:block;font-family:var(--mono);font-size:22px;color:var(--yellow);margin-bottom:.8rem">${c}</strong>Gardez ce code pour suivre votre véhicule en ligne. C&rsquo;est aussi votre code de parrainage : un ami qui le saisit à sa réservation peut vous faire gagner une récompense du garage.<br><br>`);
+      `<strong style="display:block;font-family:var(--mono);font-size:22px;color:var(--yellow);margin-bottom:.8rem">${c}</strong>Gardez ce code pour suivre votre véhicule en ligne. ${rwTxt}<br><br>`);
   };
 
   /* 2. Suivi de véhicule */

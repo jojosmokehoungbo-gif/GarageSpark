@@ -24,19 +24,19 @@ a{color:var(--y)}h2{margin:1.4rem 0 .6rem;font-size:22px}
 <div id="app" hidden>
 <header><h1>SPARK AUTO — Administration</h1><button class="b" onclick="location.reload()">Déconnexion</button></header>
 <nav id="tabs"></nav><main id="view"></main></div>
-<script src="spark-core.js?v=4"></script>
+<script src="spark-core.js?v=5"></script>
 <script>
 const C=SPARK_CONFIG,$=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>(+n||0).toLocaleString('fr-FR')+' FCFA',day=d=>new Date(d).toLocaleDateString('fr-FR');
 const wa=(p,t)=>{p=String(p||'').replace(/\D/g,'');if(p.length==8)p='228'+p;return`https://wa.me/${p}?text=${encodeURIComponent(t)}`};
-let T,reqs=[],revs=[],parts=[],staff=[],ROLE='gerant',tab='demandes',q='';
-const TABS={demandes:'Demandes',stats:'Statistiques',clients:'Clients & véhicules',rappels:'Rappels d\'entretien',avis:'Avis',catalogue:'Catalogue pièces',parrainage:'Parrainage',personnel:'Personnel',export:'Sauvegarde'};
+let T,reqs=[],revs=[],parts=[],staff=[],sets={},ROLE='gerant',tab='demandes',q='';
+const TABS={demandes:'Demandes',stats:'Statistiques',clients:'Clients & véhicules',rappels:'Rappels d\'entretien',avis:'Avis',catalogue:'Catalogue pièces',parrainage:'Parrainage',personnel:'Personnel',guide:'Guide & accès',export:'Sauvegarde'};
 $('mode').textContent=SparkDB.remote?'':'Mode démo : données stockées dans ce navigateur (PIN par défaut 1234).';
 $('go').onclick=async()=>{try{T=await SparkDB.login($('em').value,$('pw').value)}catch(e){T=null}
  if(!T){alert('Identifiants incorrects');return}try{ROLE=SparkDB.remote?await SparkDB.rpc('my_role',{},T):'gerant'}catch(e){ROLE=null}
  if(!ROLE){alert("Ce compte n'a pas accès à l'administration.");return}$('login').hidden=true;$('app').hidden=false;load()};
 async function load(){[reqs,revs]=await Promise.all([SparkDB.list('requests',T),SparkDB.list('reviews',T)]);
- if(ROLE=='gerant'){parts=await SparkDB.list('parts',T);if(tab=='personnel')staff=SparkDB.remote?await SparkDB.rpc('list_staff',{},T):[]}
+ if(ROLE=='gerant'){parts=await SparkDB.list('parts',T);sets=await SparkDB.allSettings(T)||{};if(tab=='personnel')staff=SparkDB.remote?await SparkDB.rpc('list_staff',{},T):[]}
  $('tabs').innerHTML=Object.entries(ROLE=='gerant'?TABS:{demandes:TABS.demandes}).map(([k,v])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';load()">${v}</button>`).join('');
  $('view').innerHTML=VIEW[tab]()}
 const ST=SPARK_STATUS;
@@ -73,18 +73,48 @@ const VIEW={
  avis(){return`<div class="sc"><table>${revs.map(v=>`<tr><td>${'★'.repeat(v.stars)}</td><td><b>${esc(v.name)}</b><br>${esc(v.comment)}<br><span class="mut">${day(v.created_at)}</span></td><td>${v.approved?'Publié':'En attente'}</td>
   <td><button class="b p" onclick="SparkDB.patch('reviews','${v.id}',{approved:${!v.approved}},T).then(load)">${v.approved?'Retirer':'Publier'}</button> <button class="b" onclick="SparkDB.del('reviews','${v.id}',T).then(load)">✕</button></td></tr>`).join('')||'<tr><td class="mut">Aucun avis reçu.</td></tr>'}</table></div>`},
  export(){return`<p>Téléchargez vos données régulièrement.</p><button class="b p" onclick="dl('csv')">Exporter les demandes (Excel / CSV)</button> <button class="b" onclick="dl('json')">Sauvegarde complète (JSON)</button>`}};
-VIEW.catalogue=()=>`<h2>Ajouter une pièce</h2><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem"><input id="p-name" placeholder="Nom de la pièce *"><input id="p-cat" placeholder="Catégorie"><input id="p-brand" placeholder="Marque (ex : Toyota)"><input id="p-model" placeholder="Modèle (ex : Corolla)"><input id="p-years" placeholder="Années (ex : 2010-2018)"><input id="p-price" type="number" placeholder="Prix FCFA (facultatif)"><input id="p-desc" placeholder="Description"><button class="b p" onclick="addPart()">Ajouter</button></div>
+VIEW.catalogue=()=>`<h2>Importer depuis Excel</h2><p class="mut">Colonnes : nom ; categorie ; marque ; modele ; annees ; prix ; description. Enregistrez votre tableau Excel au format CSV, puis choisissez-le ci-dessous.</p><button class="b" onclick="dlModel()">Télécharger le modèle</button> <input type="file" accept=".csv,text/csv" onchange="importParts(this)"><h2>Ajouter une pièce</h2><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem"><input id="p-name" placeholder="Nom de la pièce *"><input id="p-cat" placeholder="Catégorie"><input id="p-brand" placeholder="Marque (ex : Toyota)"><input id="p-model" placeholder="Modèle (ex : Corolla)"><input id="p-years" placeholder="Années (ex : 2010-2018)"><input id="p-price" type="number" placeholder="Prix FCFA (facultatif)"><input id="p-desc" placeholder="Description"><button class="b p" onclick="addPart()">Ajouter</button></div>
  <div class="sc"><table><tr><th>Pièce</th><th>Véhicule</th><th>Prix</th><th>Visible</th><th></th></tr>${parts.map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="mut">${esc(p.category)}</span></td><td>${esc(p.brand)} ${esc(p.model)}<br><span class="mut">${esc(p.years)}</span></td><td>${p.price?fmt(p.price):'sur demande'}</td><td><input type="checkbox" ${p.available?'checked':''} onchange="SparkDB.patch('parts','${p.id}',{available:this.checked},T)"></td><td><button class="b" onclick="if(confirm('Supprimer cette pièce ?'))SparkDB.del('parts','${p.id}',T).then(load)">✕</button></td></tr>`).join('')||'<tr><td colspan=5 class="mut">Aucune pièce pour le moment.</td></tr>'}</table></div>`;
 async function addPart(){const v=i=>$(i).value.trim();if(!v('p-name')){alert('Le nom est obligatoire');return}
  await SparkDB.add('parts',{name:v('p-name'),category:v('p-cat'),brand:v('p-brand'),model:v('p-model'),years:v('p-years'),price:+v('p-price')||null,descr:v('p-desc'),available:true},T);load()}
-VIEW.parrainage=()=>{const by={};reqs.filter(r=>r.referrer).forEach(r=>(by[r.referrer]=by[r.referrer]||[]).push(r));
- return`<p class="mut">Le code de parrainage d'un client est son code de suivi (SP-…). La récompense (remise, service offert…) est à définir par le garage.</p><div class="sc"><table><tr><th>Parrain</th><th>Code</th><th>Filleuls</th></tr>${Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([c,a])=>{const p=reqs.find(r=>r.code==c)||{};return`<tr><td>${esc(p.name)}<br><span class="mut">${esc(p.phone)}</span></td><td>${esc(c)}</td><td>${a.length} — ${a.map(r=>esc(r.name)).join(', ')}</td></tr>`}).join('')||'<tr><td colspan=3 class="mut">Aucun parrainage pour le moment.</td></tr>'}</table></div>`};
+VIEW.parrainage=()=>{const tg=+(sets['public:referral_target']||1)||1,by={};reqs.filter(r=>r.referrer).forEach(r=>(by[r.referrer]=by[r.referrer]||[]).push(r));
+ return`<h2>Récompense du parrainage</h2><p class="mut">Affichée aux clients après leur réservation. Laissez vide pour ne rien promettre.</p>
+ <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem"><input id="rf-text" style="width:340px" placeholder="Ex : 10 % de remise sur la prochaine intervention" value="${esc(sets['public:referral_reward']||'')}"><input id="rf-n" type="number" min="1" style="width:90px" value="${tg}"><span class="mut" style="align-self:center">ami(s) parrainé(s) pour la gagner</span><button class="b p" onclick="saveReferral()">Enregistrer</button></div>
+ <div class="sc"><table><tr><th>Parrain</th><th>Code</th><th>Filleuls</th><th>Récompense</th></tr>${Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([c,a])=>{const p=reqs.find(r=>r.code==c)||{},due=a.length>=tg,given=sets['rewarded:'+c]=='oui';return`<tr><td>${esc(p.name)}<br><span class="mut">${esc(p.phone)}</span></td><td>${esc(c)}</td><td>${a.length}/${tg} — ${a.map(r=>esc(r.name)).join(', ')}</td><td>${given?'Remise ✓':due?`<b style="color:var(--y)">À remettre</b> <button class="b" onclick="markReward('${c}')">Marquer remise</button>`:'En attente'}</td></tr>`}).join('')||'<tr><td colspan=4 class="mut">Aucun parrainage pour le moment.</td></tr>'}</table></div>`};
+async function saveReferral(){const n=Math.max(1,+$('rf-n').value||1);await SparkDB.setSetting('public:referral_reward',$('rf-text').value.trim(),T);await SparkDB.setSetting('public:referral_target',String(n),T);load()}
+async function markReward(c){await SparkDB.setSetting('rewarded:'+c,'oui',T);load()}
 VIEW.personnel=()=>!SparkDB.remote?'<p class="mut">Disponible une fois la base de données branchée.</p>':`<p class="mut">1) Créez le compte dans Supabase (Authentication &gt; Users). 2) Ajoutez-le ici avec son rôle. Gérant : accès complet. Mécanicien : voit les demandes et change seulement le statut.</p>
  <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0"><input id="s-email" placeholder="E-mail du compte"><input id="s-name" placeholder="Nom"><select id="s-role"><option value="mecanicien">Mécanicien</option><option value="gerant">Gérant</option></select><button class="b p" onclick="addStaff()">Ajouter</button></div>
  <div class="sc"><table>${(staff||[]).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.email)}</td><td>${esc(s.role)}</td><td><button class="b" onclick="rmStaff('${s.user_id}')">Retirer</button></td></tr>`).join('')}</table></div>`;
 const errm=e=>{try{return JSON.parse(e.message).message}catch(x){return e.message}};
 async function addStaff(){try{await SparkDB.rpc('add_staff',{p_email:$('s-email').value,p_role:$('s-role').value,p_name:$('s-name').value||null},T);load()}catch(e){alert(errm(e))}}
 async function rmStaff(id){if(confirm('Retirer cet accès ?'))try{await SparkDB.rpc('remove_staff',{p_user:id},T);load()}catch(e){alert(errm(e))}}
+function csvParse(t){const l=t.split(/\r?\n/)[0]||'',sep=(l.match(/;/g)||[]).length>=(l.match(/,/g)||[]).length?';':',',rows=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+ else if(ch=='"')q=true;else if(ch==sep){r.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);c='';if(r.some(x=>x.trim()))rows.push(r);r=[]}else c+=ch}
+ r.push(c);if(r.some(x=>x.trim()))rows.push(r);return rows}
+const norm=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+async function importParts(inp){const f=inp.files[0];if(!f)return;const rows=csvParse((await f.text()).replace(/^\ufeff/,''));const h=rows.shift().map(norm),ix=n=>h.indexOf(n);
+ if(ix('nom')<0){alert('Colonne « nom » introuvable. Utilisez le modèle.');inp.value='';return}
+ const g=(r,n)=>ix(n)<0?'':String(r[ix(n)]||'').trim();
+ const list=rows.filter(r=>g(r,'nom')).map(r=>({name:g(r,'nom'),category:g(r,'categorie'),brand:g(r,'marque'),model:g(r,'modele'),years:g(r,'annees'),price:+g(r,'prix').replace(/[\s.]/g,'')||null,descr:g(r,'description'),available:true}));
+ if(!list.length){alert('Aucune pièce trouvée dans le fichier.');inp.value='';return}
+ if(!confirm('Importer '+list.length+' pièce(s) ?')){inp.value='';return}
+ try{await SparkDB.add('parts',list,T);load()}catch(e){alert("Import impossible : "+errm(e))}}
+function dlModel(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffnom;categorie;marque;modele;annees;prix;description\n']));a.download='modele-catalogue-pieces.csv';a.click()}
+const GUIDE=()=>`<h2>Se connecter</h2><p>Ouvrez ${location.origin}/admin.html puis entrez l'e-mail et le mot de passe.</p>
+<h2>Traiter une demande</h2><p>Onglet Demandes : changez le statut au fil de la réparation, saisissez le montant, puis écrivez au client sur WhatsApp. Le client suit l'avancement sur le site avec son code SP-…</p>
+<h2>Devis et factures</h2><p>Boutons Devis et Facture sur chaque demande : ils s'ouvrent pour impression ou enregistrement en PDF.</p>
+<h2>Avis clients</h2><p>Onglet Avis : « Publier » affiche l'avis sur le site, « Retirer » le cache.</p>
+<h2>Catalogue de pièces</h2><p>Onglet Catalogue pièces : ajoutez une pièce, ou importez un fichier Excel enregistré en CSV. Décochez « Visible » pour masquer une pièce.</p>
+<h2>Parrainage</h2><p>Chaque client a un code (SP-…). Définissez la récompense dans l'onglet Parrainage, puis marquez-la « remise » quand le client l'a reçue.</p>
+<h2>Statistiques, rappels, sauvegarde</h2><p>Statistiques : chiffre d'affaires par service, atelier et mois. Rappels : clients à relancer. Sauvegarde : exportez régulièrement vos données.</p>
+<h2>Votre équipe</h2><p>Onglet Personnel : donnez à un mécanicien un accès limité aux demandes.</p>`;
+VIEW.guide=()=>`<p class="mut">Fiche à remettre au gérant. Saisissez ses accès à la main : ils ne sont enregistrés nulle part.</p>
+ <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0"><input id="g-email" placeholder="E-mail du gérant"><input id="g-pass" placeholder="Mot de passe"><button class="b p" onclick="printGuide()">Imprimer / enregistrer en PDF</button></div>${GUIDE()}`;
+function printGuide(){const w=open('','_blank');w.document.write(`<title>Guide SPARK AUTO</title><body style="font:15px Arial;max-width:720px;margin:30px auto"><h1 style="margin:0">SPARK AUTO — Votre espace de gestion</h1>
+ <table border="1" cellpadding="8" style="border-collapse:collapse;width:100%;margin:16px 0"><tr><td>Lien</td><td><b>${location.origin}/admin.html</b></td></tr><tr><td>E-mail</td><td><b>${esc($('g-email').value)}</b></td></tr><tr><td>Mot de passe</td><td><b>${esc($('g-pass').value)}</b></td></tr></table>
+ <p><small>Ne communiquez ces accès à personne en dehors de l'équipe.</small></p>${GUIDE()}<script>print()<\/script>`);w.document.close()}
 function dl(t){const cols=['code','created_at','name','phone','type','brand','model','year','workshop','status','amount','descr'];
  const body=t=='csv'?'\ufeff'+[cols.join(';')].concat(reqs.map(r=>cols.map(c=>`"${String(r[c]??'').replace(/"/g,'""')}"`).join(';'))).join('\n'):JSON.stringify({requests:reqs,reviews:revs},null,1);
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body]));a.download='spark-auto-'+new Date().toISOString().slice(0,10)+'.'+t;a.click()}
